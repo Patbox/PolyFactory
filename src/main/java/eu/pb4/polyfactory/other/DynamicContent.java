@@ -29,7 +29,6 @@ import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.BlockItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -141,6 +140,27 @@ public class DynamicContent {
                             OutputStack.of(shapelessRecipe.getResult().withCount((int) (shapelessRecipe.getResult().count() * 1.5))),
                             OutputStack.of(FactoryItems.SAW_DUST, 0.8f));
                     exported.accept(out.id(), out.value());
+                } else if (shapelessRecipe.getIngredients().size() == 1 && resultId.identifier().getPath().endsWith("_button")) {
+                    var planks = shapelessRecipe.getIngredients().getFirst();
+                    if (!planks.getSingleItem().isPresent()) {
+                        continue;
+                    }
+
+                    var planksId = planks.getSingleItem().orElseThrow().unwrapKey().orElseThrow().identifier();
+                    if (!planksId.getPath().endsWith("_planks")) {
+                        continue;
+                    }
+
+                    var slab = BuiltInRegistries.ITEM.get(planksId.withPath(planksId.getPath().replace("_planks", "_pressure_plate")));
+                    if (!slab.isPresent() || slab.get().is(BlockItemIds.AIR.item())) {
+                        continue;
+                    }
+
+                    var out = SimpleSawmillRecipe.of(getShortString(recipe.getKey()), Ingredient.of(slab.orElseThrow().value()),
+                            0.25, 6, 12,
+                            OutputStack.of(shapelessRecipe.getResult().withCount(6)));
+
+                    exported.accept(out.id(), out.value());
                 }
             } else if (recipe.getValue() instanceof ShapedRecipeAccessor shapedRecipe && ((ShapedRecipePatternAccessor) (Object) shapedRecipe.getPattern()).getData().isPresent()) {
                 var resultId = shapedRecipe.getResult().item().unwrapKey().get();
@@ -156,6 +176,75 @@ public class DynamicContent {
                 } else if (shape.key().size() == 1 && resultId.identifier().getPath().endsWith("_stairs")) {
                     var out = SimpleSawmillRecipe.of(getShortString(recipe.getKey()), shape.key().values().iterator().next(),
                             SawmillBlock.BladeAngle.FORTY_FIVE,
+                            0.5, 6, 12,
+                            OutputStack.of(shapedRecipe.getResult().withCount(1)));
+
+                    exported.accept(out.id(), out.value());
+                } else if (shape.key().size() == 1 && resultId.identifier().getPath().endsWith("_trapdoor")) {
+                    var planks = shape.key().values().iterator().next();
+                    if (!planks.getSingleItem().isPresent()) {
+                        continue;
+                    }
+
+                    var planksId = planks.getSingleItem().orElseThrow().unwrapKey().orElseThrow().identifier();
+                    if (!planksId.getPath().endsWith("_planks")) {
+                        continue;
+                    }
+
+                    var slab = BuiltInRegistries.ITEM.get(planksId.withPath(planksId.getPath().replace("_planks", "_slab")));
+                    if (!slab.isPresent() || slab.get().is(BlockItemIds.AIR.item())) {
+                        continue;
+                    }
+
+                    var out = SimpleSawmillRecipe.of(getShortString(recipe.getKey()), Ingredient.of(slab.orElseThrow().value()),
+                            SawmillBlock.BladeAngle.ZERO,
+                            0.25, 6, 12,
+                            OutputStack.of(shapedRecipe.getResult().withCount(2)));
+
+                    exported.accept(out.id(), out.value());
+                } else if (shape.key().size() == 1 && resultId.identifier().getPath().endsWith("_pressure_plate")) {
+                    var planks = shape.key().values().iterator().next();
+                    if (!planks.getSingleItem().isPresent()) {
+                        continue;
+                    }
+
+                    var planksId = planks.getSingleItem().orElseThrow().unwrapKey().orElseThrow().identifier();
+                    if (!planksId.getPath().endsWith("_planks")) {
+                        continue;
+                    }
+
+                    var slab = BuiltInRegistries.ITEM.get(planksId.withPath(planksId.getPath().replace("_planks", "_slab")));
+                    if (!slab.isPresent() || slab.get().is(BlockItemIds.AIR.item())) {
+                        continue;
+                    }
+
+                    var out = SimpleSawmillRecipe.of(getShortString(recipe.getKey()), Ingredient.of(slab.orElseThrow().value()),
+                            SawmillBlock.BladeAngle.TWENTY_TWO,
+                            0.25, 6, 12,
+                            OutputStack.of(shapedRecipe.getResult().withCount(2)));
+
+                    exported.accept(out.id(), out.value());
+                } else if (shape.key().size() == 2 && resultId.identifier().getPath().endsWith("_fence")) {
+                    Ingredient planks = null;
+                    for (var val : shape.key().values()) {
+                        if (val.getSingleItem().isPresent() && val.getSingleItem().orElseThrow().unwrapKey().orElseThrow().identifier().getPath().endsWith("_planks")) {
+                            planks = val;
+                            break;
+                        }
+                    }
+                    if (planks == null) {
+                        continue;
+                    }
+
+                    var out = SimpleSawmillRecipe.of(getShortString(recipe.getKey()), planks,
+                            SawmillBlock.BladeAngle.TWENTY_TWO,
+                            0.5, 6, 12,
+                            OutputStack.of(shapedRecipe.getResult().withCount(1)));
+
+                    exported.accept(out.id(), out.value());
+                } else if (shape.key().size() == 1 && resultId.identifier().getPath().endsWith("_wall")) {
+                    var out = SimpleSawmillRecipe.of(getShortString(recipe.getKey()), shape.key().values().iterator().next(),
+                            SawmillBlock.BladeAngle.TWENTY_TWO,
                             0.5, 6, 12,
                             OutputStack.of(shapedRecipe.getResult().withCount(1)));
 

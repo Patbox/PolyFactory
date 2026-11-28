@@ -20,6 +20,7 @@ public class DamageTypeProvider extends FabricCodecDataProvider<DamageType> {
     @Override
     protected void configure(BiConsumer<Identifier, DamageType> provider, HolderLookup.Provider lookup) {
         provider.accept(FactoryDamageTypes.EXPERIENCE_SPLASH.identifier(), new DamageType("polyfactory.experience_bolt", 0.1f));
+        provider.accept(FactoryDamageTypes.SAW.identifier(), new DamageType("polyfactory.saw", 0.1f));
 
     }
 
@@ -46,10 +47,16 @@ public class DamageTypeProvider extends FabricCodecDataProvider<DamageType> {
             this.builder(DamageTypeTags.ALWAYS_HURTS_ENDER_DRAGONS)
                     .addOptional(FactoryDamageTypes.EXPERIENCE_SPLASH);
             this.builder(DamageTypeTags.PANIC_CAUSES)
-                    .addOptional(FactoryDamageTypes.EXPERIENCE_SPLASH);
+                    .addOptional(FactoryDamageTypes.EXPERIENCE_SPLASH)
+                    .addOptional(FactoryDamageTypes.SAW);
             this.builder(DamageTypeTags.BYPASSES_EFFECTS)
                     .addOptional(FactoryDamageTypes.EXPERIENCE_SPLASH);
 
+            this.builder(DamageTypeTags.CAN_BREAK_ARMOR_STAND)
+                    .addOptional(FactoryDamageTypes.SAW);
+
+            this.builder(DamageTypeTags.PANIC_ENVIRONMENTAL_CAUSES)
+                    .addOptional(FactoryDamageTypes.SAW);
         }
     }
 }

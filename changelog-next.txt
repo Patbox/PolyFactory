@@ -1,7 +1,8 @@
 - Added Sawmill:
   - A new machine block, used to cut items into different ones such as logs into planks or blocks into stairs.
-  - Logs -> Planks recipe gives 50% more items than crafting by hand, while stairs recipes are 1:1 match.
-  - It's single block sized with the back being used for input and front for output (see arrows)
+  - It's single block sized with the back being used for input and front for output (see arrows).
+  - Recipes are more mostly more efficient than crafting, for example Logs -> Planks recipe gives 50% more items than crafting by hand.
+  - The recipe can be selected by changing the blade's angle.
   - To work it needs to be powered with rotational energy on the sides.
   - When powered it can also damage entities placed on top of it.
   - Crafted with 2 planks, 1 Smooth Stone, 2 Steel Plates, 1 Axle and 1 Iron Ingot.
@@ -11,9 +12,11 @@
 - Sculk Catalyst can now be fueled with Experience fluid via Pipes:
   - This causes them to generate Sculk around at the same rate as entity-death caused ones (based on xp amount).
 - Mechanical Planter now works with Nether Warts, Sugar Cane, Crimson and Warped Fungus, Red and Brown Mushroom and Sweet Berry Bushes.
+- Rotational Network state is now shown with the Multimeter.
 - Changed Turntables to work with players now.
 - Changed Grinder item model to include the grindstone wheel.
-- Updated locked / can't progress crafting indicator smoke particles behavior (it will now spawn for entire block rather than just from center of it).
+- Updated locked, "can't progress recipe" and stress out smoke particles indicators.
 - Fixed gui-openable blocks not respecting custom names set via an anvil.
 - Fixed Diesel Engine resetting its gear setting when loaded.
+- Fixed Cheese Wheel not dropping Cheese Wedges when mined.
 - Fixed Colored/Caged/Fixture Lamp Recipes being a bit broken.

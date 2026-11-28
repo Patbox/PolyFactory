@@ -8,8 +8,9 @@ import net.minecraft.world.damagesource.DamageType;
 
 public interface FactoryDamageTypes {
     ResourceKey<DamageType> EXPERIENCE_SPLASH = of("experience_splash");
+    ResourceKey<DamageType> SAW = of("saw");
 
-    static ResourceKey<DamageType> of(String path) {
+    static private ResourceKey<DamageType> of(String path) {
         return ResourceKey.create(Registries.DAMAGE_TYPE, id(path));
     }
 }

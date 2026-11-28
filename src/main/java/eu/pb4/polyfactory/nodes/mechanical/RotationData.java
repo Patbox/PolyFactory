@@ -293,11 +293,11 @@ public class RotationData implements GraphEntity<RotationData> {
         }
     }
 
-    private void spawnSmoke(NodeHolder<BlockNode> entry) {
+    private void spawnSmoke(NodeHolder<?> entry) {
         if (entry.getNode() instanceof FunctionalNode) {
             var world = (ServerLevel) this.ctx.getBlockWorld();
             var pos = entry.getBlockPos();
-            world.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1, 0.3, 0.3, 0.3, 0.2);
+            world.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 2, 0.4, 0.4, 0.4, 0.05, 0.1, 0.05);
         }
     }
 
@@ -344,10 +344,7 @@ public class RotationData implements GraphEntity<RotationData> {
         var speed = this.speed != 0 ? this.speed * Mth.sign(state.speed) : 0;
 
         if (this.overstressed) {
-            for (var entry : graph.getCachedNodes(FunctionalDirectionNode.CACHE)) {
-                var pos = entry.getBlockPos();
-                world.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1, 0.3, 0.3, 0.3, 0.2);
-            }
+            graph.getCachedNodes(FunctionalDirectionNode.CACHE).forEach(this::spawnSmoke);
             return;
         }
 

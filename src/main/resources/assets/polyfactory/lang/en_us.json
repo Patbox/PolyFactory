@@ -514,6 +514,8 @@
 
   "death.attack.polyfactory.experience_bolt": "%1$s was shot by %2$s",
   "death.attack.polyfactory.experience_bolt.item": "%1$s was shot by %2$s using %3$s",
+  "death.attack.polyfactory.saw": "%s was sawed in half",
+  "death.attack.polyfactory.saw.player": "%1$s was pushed onto a saw by %2$s",
 
   "enchantment.polyfactory.ignore_movement": "Stable Ground",
   "recipe_type.polyfactory.press": "Press",

@@ -194,10 +194,13 @@ public class SawmillBlockEntity extends LockableBlockEntity implements SimpleMov
             }
 
             var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSoundType().getBreakSound() : SoundEvents.STONE_BREAK;
-            level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.6f, 0.5f);
+            level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.6f, 0.8f);
             self.process = 0;
-            stack.shrink(1);
             self.updatePosition(0);
+            stack.shrink(1);
+            if (stack.isEmpty()) {
+                self.containers[0].setContainer(null);
+            }
 
             for (var out : self.currentRecipe.value().output(input, level.getRandom())) {
                 FactoryUtil.tryInsertingRegular(output, out.copy());
@@ -218,9 +221,9 @@ public class SawmillBlockEntity extends LockableBlockEntity implements SimpleMov
                             container.x, container.y, container.z, 0,
                             (Math.random() - 0.5) * 0.2, 0.02, (Math.random() - 0.5) * 0.2, 2);
                 }
-                if (level.getGameTime() % 20 == 0) {
+                if (level.getGameTime() % 4 == 0) {
                     var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSoundType().getHitSound() : SoundEvents.WOOD_HIT;
-                    level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.5f, 0.5f);
+                    level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.4f, 0.8f);
                 }
 
                 self.process += speed;
@@ -248,7 +251,7 @@ public class SawmillBlockEntity extends LockableBlockEntity implements SimpleMov
                             this.currentRecipe.value().optimalSpeed(input),
                             this.speedScale) : 1;
         }
-        return 0;
+        return 1;
     }
 
     public static double getActiveStress(double minimalSpeed, double optimalSpeed, double speedScale) {
@@ -295,15 +298,22 @@ public class SawmillBlockEntity extends LockableBlockEntity implements SimpleMov
     @Override
     public void updatePosition(int id) {
         var c = containers[id];
+        var item = c.getContainer();
 
-        if (!c.isContainerEmpty()) {
+        if (item != null) {
+            var dir = this.getBlockState().getValue(SawmillBlock.INPUT_FACING);
             var base = Vec3.atCenterOf(this.worldPosition).add(0, 0.5, 0);
-            base = base.relative(this.getBlockState().getValue(SawmillBlock.INPUT_FACING), Math.clamp(0.5 - this.process / this.requiredTime, -0.4, 0.4));
+            if (id == 0) {
+                base = base.relative(dir, Math.clamp(0.5 - this.process / this.requiredTime, -0.4, 0.4));
+                item.overrideInterpolationDuration(this.process == 0 ? 0 : 2);
+            } else if (id == 1) {
+                base = base.relative(dir, -0.48);
+            } else {
+                base = base.relative(dir, id < 4 ? -0.45 : -0.15).relative(dir.getCounterClockWise(), ((id - 2) % 2 - 0.5) * 0.65);
+            }
 
-            assert c.getContainer() != null;
-            c.getContainer().overrideInterpolationDuration(this.process == 0 ? 0 : 2);
-            c.getContainer().setPos(base);
-            c.getContainer().scale(0.5f);
+            item.setPos(base);
+            item.scale(0.5f);
         }
     }
 

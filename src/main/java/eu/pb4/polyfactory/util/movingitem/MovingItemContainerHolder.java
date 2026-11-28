@@ -8,6 +8,14 @@ public interface MovingItemContainerHolder {
     @Nullable
     MovingItem getContainer();
 
+    default MovingItem getContainerOrThrow() {
+        var c = getContainer();
+        if (c == null) {
+            throw new NullPointerException("Container is null!");
+        }
+        return c;
+    }
+
     void setContainer(@Nullable MovingItem container);
 
     default void clearContainer() {

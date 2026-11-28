@@ -92,6 +92,16 @@ public class SimpleMovingItemContainer implements MovingItemContainerHolder {
     }
 
     @Override
+    public MovingItem getContainerOrThrow() {
+        if (this.movingItem == null) {
+            throw new NullPointerException("Container is null!");
+        }
+
+        return this.movingItem;
+    }
+
+
+    @Override
     public void setContainer(@Nullable MovingItem container) {
         if (container == null) {
             if (this.movingItem != null) {

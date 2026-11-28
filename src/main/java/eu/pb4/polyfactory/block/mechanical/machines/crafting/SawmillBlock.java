@@ -14,6 +14,7 @@ import eu.pb4.polyfactory.block.mechanical.RotationalNetworkBlock;
 import eu.pb4.polyfactory.models.RotationAwareModel;
 import eu.pb4.polyfactory.nodes.generic.FunctionalAxisNode;
 import eu.pb4.polyfactory.nodes.mechanical.RotationData;
+import eu.pb4.polyfactory.other.FactoryDamageTypes;
 import eu.pb4.polyfactory.ui.GuiTextures;
 import eu.pb4.polyfactory.util.FactoryUtil;
 import eu.pb4.polyfactory.util.movingitem.MovingItemConsumer;
@@ -34,6 +35,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -143,7 +145,7 @@ public class SawmillBlock extends RotationalNetworkBlock implements FactoryBlock
 
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof LivingEntity)) {
+        if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof LivingEntity livingEntity)) {
             return;
         }
 
@@ -154,8 +156,14 @@ public class SawmillBlock extends RotationalNetworkBlock implements FactoryBlock
         }
 
         var rot = RotationUser.getRotation(level, pos);
+        var dir = state.getValue(INPUT_FACING);
 
-        entity.hurtServer(serverLevel, level.damageSources().stalagmite(), (float) Math.clamp(rot.speed() / 20, 0.1f, 5f));
+        var damage = (float) Math.clamp(rot.speed() / 10, 0.1f, 6f);
+        var damageSource = new DamageSource(level.damageSources().damageTypes.getOrThrow(FactoryDamageTypes.SAW), Vec3.atCenterOf(pos).relative(dir, 1f));
+
+        if (!entity.hurtServer(serverLevel, damageSource, damage)) {
+            livingEntity.dealDefaultKnockback(damageSource, damage, true);
+        }
     }
 
     @Override
@@ -265,8 +273,8 @@ public class SawmillBlock extends RotationalNetworkBlock implements FactoryBlock
         private void updateStatePos(BlockState state) {
             var direction = state.getValue(INPUT_FACING);
 
-            this.main.setYaw(direction.toYRot() + 180);
-            this.saw.setYaw(direction.toYRot() + 180);
+            this.main.setYaw(direction.toYRot());
+            this.saw.setYaw(direction.toYRot());
             this.saw.setLeftRotation(new Quaternionf().rotateZ(state.getValue(BLADE_ANGLE).angle * Mth.DEG_TO_RAD));
         }
 

@@ -25,6 +25,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.concurrent.CompletableFuture;
@@ -159,10 +160,7 @@ class LootTables extends FabricBlockLootSubProvider {
             for (int i = 0; i <= 6; i++) {
                 table.withPool(LootPool.lootPool()
                         .when(ExplosionCondition.survivesExplosion())
-                        .when(LocationCheck.checkLocation(LocationPredicate.Builder.location()
-                                .setBlock(BlockPredicate.Builder.block().of(blocks, FactoryBlocks.CHEESE_WHEEL)
-                                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CheeseBlock.BITES, i)))
-                        ))
+                        .when(MatchBlock.blockMatches(BlockPredicate.Builder.block().setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CheeseBlock.BITES, i))))
                         .setRolls(ContextIntProviders.exactly(7 - i))
                         .add(LootItem.lootTableItem(FactoryItems.CHEESE_WEDGE))
                 );

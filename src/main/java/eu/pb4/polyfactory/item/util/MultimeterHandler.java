@@ -136,11 +136,18 @@ public class MultimeterHandler {
                         });
                     }
 
+
+                    var hasState = false;
                     if (entity instanceof MachineInfoProvider provider) {
                         var text = provider.getCurrentState();
                         if (text != null) {
                             b.addLineDirect("machine_state", text);
+                            hasState = true;
                         }
+                    }
+
+                    if (!hasState && rot != null && rot.getStateText() != null) {
+                        b.addLineDirect("machine_state", rot.getStateText());
                     }
 
                     if (entity instanceof FilledStateProvider provider) {
