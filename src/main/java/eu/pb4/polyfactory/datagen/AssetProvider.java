@@ -74,6 +74,7 @@ class AssetProvider implements DataProvider {
         FactoryModels.COLORED_CABLE.generateModels(assetWriter);
         FactoryModels.COLORED_WALL_CABLE.generateModels(assetWriter);
         FactoryModels.PIPE.generateModels(assetWriter);
+        FactoryModels.PIPE_COLORED.generateModels(assetWriter);
         FactoryModels.BLOCK_FLUID_TANK.generateModels(assetWriter);
         var map = new HashMap<Identifier, ItemAsset>();
         createItems(map::put);

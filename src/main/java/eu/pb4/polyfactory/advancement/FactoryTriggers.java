@@ -54,4 +54,5 @@ public interface FactoryTriggers {
     Identifier PORTABLE_DRILL_MINES = id("portable_drill_mines");
     Identifier MULTIMETER_MEASURE = id("multimeter_measure");
     Identifier TROMMEL_SUCCESS = id("trommel_success");
+    Identifier SAWMILL_CRAFTS = id("sawmill_crafts");
 }

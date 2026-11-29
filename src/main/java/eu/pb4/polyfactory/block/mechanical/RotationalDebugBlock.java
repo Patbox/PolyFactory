@@ -71,7 +71,7 @@ public class RotationalDebugBlock extends RotationalNetworkBlock implements Poly
                     Speed (RPM): %.4f
                     Stress: %s / %s
                     Rotation: %s
-                    Negative: %s""", rotation.speed(), rotation.directSpeed(), rotation.speedRadians(), rotation.speed() / 360 * 60 * 20, rotation.directStressUsage(), rotation.directStressCapacity(), rotation.rotation(), rotation.isNegative()
+                    Negative: %s""", rotation.speed(), rotation.directSpeed(), rotation.speedRadians(), rotation.speed() / 360 * 60 * 20, rotation.stressUsage(), rotation.stressCapacity(), rotation.rotation(), rotation.isNegative()
                     )).withColor(rotation.isOverstressed() ? 0xFFBBBB : 0xFFFFFF)
             )
             ;

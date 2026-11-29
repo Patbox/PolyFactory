@@ -1,6 +1,7 @@
 package eu.pb4.polyfactory.util;
 
 import eu.pb4.polymer.core.api.item.PolymerItem;
+import it.unimi.dsi.fastutil.booleans.BooleanList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
@@ -18,7 +19,8 @@ public interface SimpleColoredItem extends PolymerItem {
     @Override
     default ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType, PacketContext context, HolderLookup.Provider lookup) {
         var stack = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
-        stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), List.of(), List.of(), IntList.of(getItemColor(itemStack))));
+        var color = getItemColor(itemStack);
+        stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), BooleanList.of(color != getDefaultColor()), List.of(), IntList.of(color)));
         return stack;
     }
 
@@ -28,4 +30,6 @@ public interface SimpleColoredItem extends PolymerItem {
     }
 
     int getItemColor(ItemStack stack);
+
+    int getDefaultColor();
 }

@@ -17,7 +17,6 @@ public class FactoryBlockTags {
     public static final TagKey<Block> GRINDER_TOP_PLACEABLE = of("grinder/top_placeable");
     public static final TagKey<Block> WIND_PASSTHROUGH = of("wind_passthrough");
     public static final TagKey<Block> SPRAY_CAN_COLORABLE = of("spray_can_colorable");
-    public static final TagKey<Block> CONCRETE = BlockItemTags.CONCRETE.block();
     public static final TagKey<Block> PIPE_CONNECTABLE = of("pipe_connectable");
     public static final TagKey<Block> UNCONNECTABLE = of("unconnectable");
     public static final TagKey<Block> MINEABLE_WITH_DRILL = of("mineable/drill");

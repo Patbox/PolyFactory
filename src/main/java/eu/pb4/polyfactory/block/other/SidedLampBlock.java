@@ -59,7 +59,7 @@ import java.util.Map;
 
 import static eu.pb4.polyfactory.ModInit.id;
 
-public abstract class SidedLampBlock extends Block implements FactoryBlock, EntityBlock, BlockStateNameProvider, QuickWaterloggable, PolymerBlock {
+public abstract class SidedLampBlock extends Block implements FactoryBlock, EntityBlock, BlockStateNameProvider, QuickWaterloggable, PolymerBlock, DyableBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
@@ -128,7 +128,8 @@ public abstract class SidedLampBlock extends Block implements FactoryBlock, Enti
         }
     }
 
-    public boolean setColor(Level world, BlockPos pos, int color) {
+    @Override
+    public boolean setColor(Level world, BlockPos pos, BlockState state, int color) {
         color = FactoryItems.LAMP.downSampleColor(color);
         if (world.getBlockEntity(pos) instanceof ColorProvider provider && provider.getColor() != color) {
             provider.setColor(color);

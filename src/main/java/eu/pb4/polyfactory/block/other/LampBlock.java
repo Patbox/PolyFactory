@@ -36,7 +36,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import static eu.pb4.polyfactory.ModInit.id;
 
-public class LampBlock extends RedstoneLampBlock implements FactoryBlock, EntityBlock, BlockStateNameProvider {
+public class LampBlock extends RedstoneLampBlock implements FactoryBlock, EntityBlock, BlockStateNameProvider, DyableBlock {
     private final boolean inverted;
 
     public LampBlock(Properties settings, boolean inverted) {
@@ -54,7 +54,8 @@ public class LampBlock extends RedstoneLampBlock implements FactoryBlock, Entity
         return stack;
     }
 
-    public boolean setColor(Level world, BlockPos pos, int color) {
+    @Override
+    public boolean setColor(Level world, BlockPos pos, BlockState state, int color) {
         color = FactoryItems.LAMP.downSampleColor(color);
         if (world.getBlockEntity(pos) instanceof ColorProvider provider && provider.getColor() != color) {
             provider.setColor(color);

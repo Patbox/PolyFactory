@@ -21,6 +21,8 @@ class BlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
     protected void addTags(HolderLookup.Provider arg) {
         this.builder(FactoryBlockTags.SPRAY_CAN_COLORABLE)
                 .addOptionalTag(BlockTags.WOOL)
+                .addOptionalTag(BlockTags.WOOL_SLABS)
+                .addOptionalTag(BlockTags.WOOL_STAIRS)
                 .addOptionalTag(BlockTags.WOOL_CARPETS)
                 .addOptionalTag(BlockTags.BEDS)
                 .addOptionalTag(BlockTags.TERRACOTTA)
@@ -29,7 +31,9 @@ class BlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .addOptionalTag(BlockTags.CANDLE_CAKES)
                 .addOptionalTag(ConventionalBlockTags.GLASS_BLOCKS)
                 .addOptionalTag(ConventionalBlockTags.GLASS_PANES)
-                .addOptionalTag(FactoryBlockTags.CONCRETE)
+                .addOptionalTag(BlockTags.CONCRETE)
+                .addOptionalTag(BlockTags.CONCRETE_SLABS)
+                .addOptionalTag(BlockTags.CONCRETE_STAIRS)
         ;
 
         this.tag(FactoryBlockTags.CONVEYORS)

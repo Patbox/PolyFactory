@@ -737,6 +737,20 @@ class AdvancementsProvider extends FabricAdvancementProvider {
                 .addCriterion("use", TriggerCriterion.of(FactoryTriggers.TROMMEL_SUCCESS))
                 .save(exporter, id("main/base/trommel"));
 
+        var sawmill = Advancement.Builder.advancement()
+                .parent(press)
+                .display(
+                        FactoryItems.SAWMILL,
+                        Component.translatable("advancements.polyfactory.sawmill.title"),
+                        Component.translatable("advancements.polyfactory.sawmill.description"),
+                        AdvancementType.TASK,
+                        true,
+                        true,
+                        false
+                )
+                .addCriterion("use", TriggerCriterion.of(FactoryTriggers.SAWMILL_CRAFTS))
+                .save(exporter, id("main/base/sawmill"));
+
         var itemPacker = Advancement.Builder.advancement()
                 .parent(container)
                 .display(

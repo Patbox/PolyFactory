@@ -7,13 +7,19 @@ import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.factorytools.api.virtualentity.ItemDisplayElementUtil;
 import eu.pb4.polyfactory.block.network.NetworkBlock;
 import eu.pb4.polyfactory.block.network.NetworkComponent;
+import eu.pb4.polyfactory.block.other.DyableBlock;
 import eu.pb4.polyfactory.block.other.FilledStateProvider;
+import eu.pb4.polyfactory.item.FactoryItems;
 import eu.pb4.polyfactory.models.FactoryModels;
 import eu.pb4.polyfactory.nodes.generic.SelectiveSideNode;
+import eu.pb4.polyfactory.util.ColorProvider;
 import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import eu.pb4.polymer.virtualentity.api.attachment.BlockAwareAttachment;
 import eu.pb4.polymer.virtualentity.api.attachment.HolderAttachment;
 import eu.pb4.polymer.virtualentity.api.elements.ItemDisplayElement;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
 import org.jetbrains.annotations.Nullable;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
@@ -36,7 +42,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
-public abstract class PipeBaseBlock extends NetworkBlock implements FactoryBlock, PipeConnectable, BarrierBasedWaterloggable, EntityBlock, NetworkComponent.Pipe {
+public abstract class PipeBaseBlock extends NetworkBlock implements FactoryBlock, PipeConnectable, BarrierBasedWaterloggable, EntityBlock, NetworkComponent.Pipe, DyableBlock {
     public PipeBaseBlock(Properties settings) {
         super(settings);
         this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, false));
@@ -73,6 +79,17 @@ public abstract class PipeBaseBlock extends NetworkBlock implements FactoryBlock
     @Override
     public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
+
+    @Override
+    public boolean setColor(Level world, BlockPos pos, BlockState state, int color) {
+        color = FactoryItems.PIPE.downSampleColor(color);
+        if (world.getBlockEntity(pos) instanceof ColorProvider provider && provider.getColor() != color) {
+            provider.setColor(color);
+            return true;
+        }
+
+        return false;
     }
 
     @Override
@@ -114,6 +131,7 @@ public abstract class PipeBaseBlock extends NetworkBlock implements FactoryBlock
     public static class PipeModel extends BlockModel {
         private final ItemDisplayElement pipe;
         private BlockState state;
+        private int color = -2;
 
         public PipeModel(BlockState state) {
             this.pipe = ItemDisplayElementUtil.createSimple();
@@ -137,11 +155,28 @@ public abstract class PipeBaseBlock extends NetworkBlock implements FactoryBlock
         }
 
         protected void updateModel() {
-            this.pipe.setItem(FactoryModels.PIPE.get(this.state, ((PipeBaseBlock) this.state.getBlock())::checkModelDirection));
+            ItemStack model;
+            if (this.color < 0) {
+                model = FactoryModels.PIPE.get(this.state, ((PipeBaseBlock) this.state.getBlock())::checkModelDirection);
+            } else {
+                model = FactoryModels.PIPE_COLORED.get(this.state, ((PipeBaseBlock) this.state.getBlock())::checkModelDirection).copy();
+                model.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), List.of(), List.of(), List.of(this.color)));
+            }
+
+            this.pipe.setItem(model);
 
             if (this.pipe.getHolder() == this) {
                 this.pipe.tick();
             }
+        }
+
+        public void setColor(int color) {
+            if (this.color == color) {
+                return;
+            }
+
+            this.color = color;
+            this.updateModel();
         }
     }
 }

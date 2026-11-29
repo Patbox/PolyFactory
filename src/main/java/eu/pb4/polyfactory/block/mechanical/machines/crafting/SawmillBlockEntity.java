@@ -1,8 +1,10 @@
 package eu.pb4.polyfactory.block.mechanical.machines.crafting;
 
+import eu.pb4.factorytools.api.advancement.TriggerCriterion;
 import eu.pb4.factorytools.api.block.BlockEntityExtraListener;
 import eu.pb4.factorytools.api.block.entity.LockableBlockEntity;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
+import eu.pb4.polyfactory.advancement.FactoryTriggers;
 import eu.pb4.polyfactory.block.FactoryBlockEntities;
 import eu.pb4.polyfactory.block.FactoryBlockTags;
 import eu.pb4.polyfactory.block.mechanical.RotationUser;
@@ -191,6 +193,7 @@ public class SawmillBlockEntity extends LockableBlockEntity implements SimpleMov
 
             if (FactoryUtil.getClosestPlayer(level, pos, 32) instanceof ServerPlayer player) {
                 CriteriaTriggers.RECIPE_CRAFTED.trigger(player, self.currentRecipe.id(), List.of(self.getItem(0)));
+                TriggerCriterion.trigger(player, FactoryTriggers.SAWMILL_CRAFTS);
             }
 
             var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSoundType().getBreakSound() : SoundEvents.STONE_BREAK;

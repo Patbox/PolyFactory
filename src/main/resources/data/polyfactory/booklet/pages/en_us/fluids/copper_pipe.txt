@@ -14,6 +14,9 @@ block with a <u><blue><pagelink '/basics/wrench'><item 'polyfactory:wrench'></*>
 You can put <item 'polyfactory:pipe'> into a wall block, allowing you to compose it in better.
 <nl>
 Pipes by default do not move fluids, as you need to power them with a <u><blue><pagelink './mechanical_pump'><item 'polyfactory:pump'></*>.
+<nl>
+Regular <item 'polyfactory:pipe'> can also be painted by using a <pageref '/misc/spray_can'>. It's purely a visual change
+and doesn't affect how the block itself connects or works.
 <nl2>
 <yellow><item 'polyfactory:redstone_valve_pipe'></> is a pipe variant, which can be used to connect / disconnect pipe
 network automatically by applying redstone power to it.

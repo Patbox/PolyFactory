@@ -238,7 +238,7 @@ public class FactoryItems {
     public static final Item DIAMOND_DRILL_HEAD = register(FactoryItemIds.DIAMOND_DRILL_HEAD, drillHeadProperties("diamond", ToolMaterial.DIAMOND, 2.25f));
     public static final Item NETHERITE_DRILL_HEAD = register(FactoryItemIds.NETHERITE_DRILL_HEAD, drillHeadProperties("netherite", ToolMaterial.NETHERITE, 2.25f));
 
-    public static final Item PIPE = register(FactoryItemIds.PIPE, settings -> new PipeItem(FactoryBlocks.PIPE, settings.useBlockDescriptionPrefix()));
+    public static final PipeItem PIPE = register(FactoryItemIds.PIPE, settings -> new PipeItem(FactoryBlocks.PIPE, settings.useBlockDescriptionPrefix()));
     public static final Item FILTERED_PIPE = register(FactoryBlocks.FILTERED_PIPE);
     public static final Item REDSTONE_VALVE_PIPE = register(FactoryBlocks.REDSTONE_VALVE_PIPE);
     public static final Item SMART_VALVE_PIPE = register(FactoryBlocks.SMART_VALVE_PIPE);

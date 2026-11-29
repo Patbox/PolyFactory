@@ -5,7 +5,6 @@ import eu.pb4.factorytools.api.block.MultiBlock;
 import eu.pb4.polyfactory.ModInit;
 import eu.pb4.polyfactory.advancement.FactoryTriggers;
 import eu.pb4.polyfactory.block.data.DataUser;
-import eu.pb4.polyfactory.block.data.providers.TinyPotatoSpringBlock;
 import eu.pb4.polyfactory.block.mechanical.RotationUser;
 import eu.pb4.polyfactory.block.mechanical.machines.TallItemMachineBlock;
 import eu.pb4.polyfactory.block.network.NetworkComponent;
@@ -13,7 +12,6 @@ import eu.pb4.polyfactory.block.other.FilledStateProvider;
 import eu.pb4.polyfactory.block.other.MachineInfoProvider;
 import eu.pb4.polyfactory.item.FactoryItems;
 import eu.pb4.polyfactory.item.configuration.WrenchHandler;
-import eu.pb4.polyfactory.util.PotatoWisdom;
 import eu.pb4.polyfactory.util.ServerPlayNetExt;
 import eu.pb4.sidebars.api.Sidebar;
 import eu.pb4.sidebars.api.lines.LineBuilder;
@@ -26,7 +24,6 @@ import net.minecraft.network.chat.numbers.BlankFormat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -102,7 +99,7 @@ public class MultimeterHandler {
 
                     if (rot != null) {
                         b.addLine("rotation_speed", (int) (rot.speedRPM()));
-                        b.addLine("rotation_stress", rot.isOverstressed() ? TextColor.RED : TextColor.YELLOW, (int) Math.round(rot.directStressUsage()), (int) Math.round(rot.directStressCapacity()));
+                        b.addLine("rotation_stress", rot.isOverstressed() ? TextColor.RED : TextColor.YELLOW, (int) Math.round(rot.stressUsage()), (int) Math.round(rot.stressCapacity()));
                     }
 
                     var data = blockState.getBlock() instanceof DataUser user

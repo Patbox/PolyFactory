@@ -1,0 +1,20 @@
+### Section: PageInfo
+title=Spray Can
+icon=polyfactory:spray_can[polyfactory:color=lime,polyfactory:uses_left=128]
+category=polyfactory:misc
+order=55
+### EndSection: PageInfo
+<yellow>Spray Can</> is an item that allows you to more easily and efficiently apply colors/dyes to blocks.
+<nl>
+To fill it, you can either put dye into it in inventory (like a bundle), craft it with dyes or by using a <pageref '/crafting/mechanical_press'>.
+It can store Vanilla dyes or a <pageref './artificial_dye'>.
+<nl2>
+When it's filled, you can use it by interacting with a block. Supported blocks that can hold any color
+(<pageref '/fluids/copper_pipe'>, <item 'polyfactory:cable'>, <pageref '/cable/nixie_tube'> and so on) will be
+colored and work with both vanilla and artificial dyes.
+<nl>
+Supported static-colored blocks (Stained Glass, Wool and alike) will only work with vanilla dyes, replacing the interacted block.
+
+### Align: Center
+<u><blue><polydex 'polyfactory:spray_can'>View the <item 'polyfactory:spray_can'> recipe</><nl>
+

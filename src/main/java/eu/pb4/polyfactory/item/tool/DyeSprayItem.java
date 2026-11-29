@@ -6,6 +6,7 @@ import eu.pb4.polyfactory.block.data.output.NixieTubeBlock;
 import eu.pb4.polyfactory.block.data.output.NixieTubeBlockEntity;
 import eu.pb4.polyfactory.block.mechanical.source.WindmillBlock;
 import eu.pb4.polyfactory.block.mechanical.source.WindmillBlockEntity;
+import eu.pb4.polyfactory.block.other.DyableBlock;
 import eu.pb4.polyfactory.block.other.LampBlock;
 import eu.pb4.polyfactory.block.other.SidedLampBlock;
 import eu.pb4.polyfactory.item.FactoryDataComponents;
@@ -77,24 +78,22 @@ public class DyeSprayItem extends Item implements PolymerItem, ColoredItem {
         boolean success = false;
 
         if (state.getBlock() instanceof AbstractCableBlock cableBlock && cableBlock.hasCable(state)) {
-            success = cableBlock.setColor(state, context.getLevel(), context.getClickedPos(), color);
-        } else if (state.getBlock() instanceof LampBlock lampBlock) {
-            success = lampBlock.setColor(context.getLevel(), context.getClickedPos(), color);
-        } else if (state.getBlock() instanceof SidedLampBlock lampBlock) {
-            success = lampBlock.setColor(context.getLevel(), context.getClickedPos(), color);
+            success = cableBlock.setColor(state, context.getLevel(), context.getClickedPos(), color & 0xFFFFFF);
+        } else if (state.getBlock() instanceof DyableBlock dyableBlock) {
+            success = dyableBlock.setColor(context.getLevel(), context.getClickedPos(), state, color & 0xFFFFFF);
         } else if (state.getBlock() instanceof WindmillBlock && context.getLevel().getBlockEntity(context.getClickedPos()) instanceof WindmillBlockEntity be) {
             var stacks = be.getSails();
             for (int i = 0; i < stacks.size(); i++) {
                 var x = stacks.get(i);
                 if (!x.isEmpty() && be.getSailColor(i) != color) {
-                    x.set(DataComponents.DYED_COLOR, new DyedItemColor(color));
+                    x.set(DataComponents.DYED_COLOR, new DyedItemColor(color & 0xFFFFFF));
                     be.addSail(i, x);
                     success = true;
                     break;
                 }
             }
         } else if (state.getBlock() instanceof NixieTubeBlock && context.getLevel().getBlockEntity(context.getClickedPos()) instanceof NixieTubeBlockEntity be) {
-            success = be.setColor(color);
+            success = be.setColor(color & 0xFFFFFF);
             if (success) {
                 be.updateTextDisplay();
             }

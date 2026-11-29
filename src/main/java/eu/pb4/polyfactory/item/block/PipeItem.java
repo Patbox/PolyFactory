@@ -6,6 +6,7 @@ import eu.pb4.polyfactory.mixin.util.BlockItemAccessor;
 import eu.pb4.polymer.core.api.block.PolymerBlock;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -20,9 +21,14 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
-public class PipeItem extends FactoryBlockItem {
+public class PipeItem extends ColoredDownsampledBlockItem {
     public <T extends Block & PolymerBlock> PipeItem(T block,  Properties settings) {
-        super(block, settings);
+        super(block, -2, settings);
+    }
+
+    @Override
+    protected Component getColoredName(ItemStack stack, int color) {
+        return getColorlessName(stack);
     }
 
     @Override

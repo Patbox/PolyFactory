@@ -2,10 +2,13 @@ package eu.pb4.polyfactory.block.fluids.transport;
 
 import eu.pb4.polyfactory.block.FactoryBlockTags;
 import eu.pb4.polyfactory.block.configurable.BlockValueFormatter;
+import eu.pb4.polyfactory.block.other.DyableBlock;
 import eu.pb4.polyfactory.block.property.FactoryProperties;
 import eu.pb4.polyfactory.block.property.LazyEnumProperty;
 import eu.pb4.polyfactory.block.configurable.BlockConfig;
 import eu.pb4.polyfactory.block.configurable.ConfigurableBlock;
+import eu.pb4.polyfactory.item.FactoryItems;
+import eu.pb4.polyfactory.util.ColorProvider;
 import eu.pb4.polyfactory.util.FactoryUtil;
 import net.fabricmc.fabric.api.util.TriState;
 import net.minecraft.core.BlockPos;

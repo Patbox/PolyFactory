@@ -161,18 +161,10 @@ public class RotationData implements GraphEntity<RotationData> {
     }
 
     public double stressCapacity() {
-        return this.overstressed ? 0 : this.stressCapacity;
-    }
-
-    public double directStressCapacity() {
         return stressCapacity;
     }
 
     public double stressUsage() {
-        return this.overstressed ? 0 : this.stressUsage;
-    }
-
-    public double directStressUsage() {
         return this.stressUsage;
     }
 

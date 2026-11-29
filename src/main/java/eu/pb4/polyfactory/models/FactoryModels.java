@@ -42,6 +42,7 @@ public interface FactoryModels {
     DirectionConnectingModel COLORED_CABLE = new DirectionConnectingModel(id("block/cable_colored"), true);
     DirectionConnectingModel COLORED_WALL_CABLE = new DirectionConnectingModel(id("block/cable_colored_wall"), true);
     DirectionConnectingModel PIPE = new DirectionConnectingModel(id("block/pipe"), false);
+    DirectionConnectingModel PIPE_COLORED = new DirectionConnectingModel(id("block/pipe_colored"), true);
     MultiElementConnectedModel BLOCK_FLUID_TANK = new MultiElementConnectedModel(id("block/fluid_tank"), id("block/fluids/tank/side"),
             id("block/fluids/tank/bottom"), MultiElementConnectedModel.WITH_INNER);
 

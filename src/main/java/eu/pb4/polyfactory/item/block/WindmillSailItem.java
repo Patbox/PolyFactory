@@ -97,6 +97,11 @@ public class WindmillSailItem extends Item implements SimpleColoredItem {
             return itemStack.get(DataComponents.DYED_COLOR).rgb();
         }
 
+        return getDefaultColor();
+    }
+
+    @Override
+    public int getDefaultColor() {
         return 0xFFFFFF;
     }
 }
