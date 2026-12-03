@@ -4,6 +4,42 @@ icon=writable_book
 category=polyfactory:basics
 order=80
 ### EndSection: PageInfo
+### Header: <yellow><b>0.13.2+26.3
+- Added Sawmill:
+  - A new machine block, used to cut items into different ones such as logs into planks or blocks into stairs.
+  - It's single block sized with the back being used for input and front for output (see arrows).
+  - Recipes are more mostly more efficient than crafting, for example Logs -> Planks recipe gives 50% more items than crafting by hand.
+  - The recipe can be selected by changing the blade's angle.
+  - To work it needs to be powered with rotational energy on the sides.
+  - When powered it can also damage entities placed on top of it.
+  - Crafted with 2 planks, 1 Smooth Stone, 2 Steel Plates, 1 Axle and 1 Iron Ingot.
+- Changes to Portable Drill:
+  - Added Veinminer 9x mode - It mines multiple neighboring blocks when they use the same material, up to 9 blocks total.
+  - Multi-block mining modes now cause drops to spawn at the targeted block instead.
+- Sculk Catalyst can now be fueled with Experience fluid via Pipes:
+  - This causes them to generate Sculk around at the same rate as entity-death caused ones (based on xp amount).
+- Mechanical Planter now works with Nether Warts, Sugar Cane, Crimson and Warped Fungus, Red and Brown Mushroom and Sweet Berry Bushes.
+- Stressometer will now measure stress capacity and usage even if rotational system is overstressed or locked, allowing you to more dynamically react to it.
+- Copper Pipes can now be painted with a Dye Spray Can.
+  - It's purely decorative and doesn't change the pipe's functionality or connectivity!
+- Rotational Network state is now shown with the Multimeter.
+- Changed Turntables to work with players now.
+- Replaced texture of the Spray Can item.
+- Changed Grinder item model to include the grindstone wheel.
+- Changed locked, "can't progress recipe" and stress out smoke particles indicators to look nicer.
+- Concreate and Wool stairs and slabs are now dyable with Spray Can.
+- Sheep's wool and Dog/Cat's collar are now dyable with Spray Cans.
+- Fixed gui-openable blocks not respecting custom names set via an anvil.
+- Fixed Diesel Engine resetting its gear setting when loaded.
+- Fixed Cheese Wheel not dropping Cheese Wedges when mined.
+- Fixed Colored/Caged/Fixture Lamp Recipes being a bit broken.
+
+### Header: <yellow><b>0.13.1+26.3
+- Fixed some issues related to fuels introduced in 26.3 port.
+
+### Header: <yellow><b>0.13.0+26.3
+- Updated to 26.3
+
 ### Header: <yellow><b>0.12.2+26.2
 - Added Copper Pipe with Smart Valve:
   - It's an automated version of the Redstone Valve, that closes automatically once selected amount of fluid passes through it.

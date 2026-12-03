@@ -7,15 +7,17 @@ import eu.pb4.polyfactory.block.data.output.NixieTubeBlockEntity;
 import eu.pb4.polyfactory.block.mechanical.source.WindmillBlock;
 import eu.pb4.polyfactory.block.mechanical.source.WindmillBlockEntity;
 import eu.pb4.polyfactory.block.other.DyableBlock;
-import eu.pb4.polyfactory.block.other.LampBlock;
-import eu.pb4.polyfactory.block.other.SidedLampBlock;
 import eu.pb4.polyfactory.item.FactoryDataComponents;
 import eu.pb4.polyfactory.item.util.ColoredItem;
+import eu.pb4.polyfactory.item.util.EntityInteractOverrideItem;
+import eu.pb4.polyfactory.mixin.CatAccessor;
+import eu.pb4.polyfactory.mixin.WolfAccessor;
 import eu.pb4.polyfactory.util.DyeColorExtra;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import it.unimi.dsi.fastutil.booleans.BooleanList;
 import it.unimi.dsi.fastutil.floats.FloatList;
 import it.unimi.dsi.fastutil.ints.IntList;
+import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
@@ -27,16 +29,17 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.entity.animal.feline.Cat;
+import net.minecraft.world.entity.animal.sheep.Sheep;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.context.UseOnContext;
@@ -44,11 +47,11 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BedPart;
-import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-public class DyeSprayItem extends Item implements PolymerItem, ColoredItem {
+public class DyeSprayItem extends Item implements PolymerItem, ColoredItem, EntityInteractOverrideItem {
     public static final int MAX_USES = 128;
 
     public DyeSprayItem(Properties settings) {
@@ -97,9 +100,9 @@ public class DyeSprayItem extends Item implements PolymerItem, ColoredItem {
             if (success) {
                 be.updateTextDisplay();
             }
-        } else if (state.is(FactoryBlockTags.SPRAY_CAN_COLORABLE) && DyeColorExtra.BY_COLOR.get(color) != null
+        } else if (state.is(FactoryBlockTags.SPRAY_CAN_COLORABLE) && DyeColorExtra.BY_COLOR.get(color | 0xFF000000) != null
                 && !(blockEntity instanceof Container)) {
-            var dye = DyeColorExtra.BY_COLOR.get(color);
+            var dye = DyeColorExtra.BY_COLOR.get(color | 0xFF000000);
             var id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
             Identifier newId;
             if (id.getPath().equals("glass") || id.getPath().equals("glass_pane")) {
@@ -134,6 +137,54 @@ public class DyeSprayItem extends Item implements PolymerItem, ColoredItem {
             return InteractionResult.SUCCESS_SERVER;
         }
         return InteractionResult.FAIL;
+    }
+
+    @Override
+    public InteractionResult overrideEntityInteraction(Entity target, Player player, InteractionHand hand, Vec3 location) {
+        var stack = player.getItemInHand(hand);
+        var color = ColoredItem.getColor(stack);
+        var uses = getUses(stack);
+
+        if (color == -1 || uses == 0) {
+            return InteractionResult.FAIL;
+        }
+
+        boolean success = false;
+
+        if (target instanceof Sheep sheep) {
+            var dyeColor = DyeColorExtra.BY_COLOR.get(color | 0xFF000000);
+            if (sheep.isAlive() && !sheep.isSheared() && dyeColor != null && sheep.getColor() != dyeColor) {
+                sheep.setColor(dyeColor);
+                success = true;
+            }
+        } else if (target instanceof Wolf wolf) {
+            var dyeColor = DyeColorExtra.BY_COLOR.get(color | 0xFF000000);
+            if (dyeColor != null && wolf.isAlive() && wolf.isTame() && wolf.isOwnedBy(player) && wolf.getCollarColor() != dyeColor) {
+                ((WolfAccessor) wolf).callSetCollarColor(dyeColor);
+                success = true;
+            }
+        } else if (target instanceof Cat cat) {
+            var dyeColor = DyeColorExtra.BY_COLOR.get(color | 0xFF000000);
+            if (dyeColor != null && cat.isAlive() && cat.isTame() && cat.isOwnedBy(player) && cat.getCollarColor() != dyeColor) {
+                ((CatAccessor) cat).callSetCollarColor(dyeColor);
+                success = true;
+            }
+        }
+
+        if (success) {
+            target.level().playSound(null, target, SoundEvents.DYE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
+
+            if (!player.isCreative()) {
+                setUses(stack, uses - 1);
+            }
+
+            ((ServerLevel) target.level()).sendParticles(new DustParticleOptions(color, 1), target.getX(), target.getY() + target.getBbHeight() / 2, target.getZ(),
+                    10, target.getBbWidth() / 4, target.getBbHeight() / 4, target.getBbWidth() / 4, 1);
+
+            return InteractionResult.SUCCESS_SERVER;
+        }
+
+        return null;
     }
 
     @Override

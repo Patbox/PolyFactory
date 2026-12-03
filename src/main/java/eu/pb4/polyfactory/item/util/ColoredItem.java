@@ -59,6 +59,14 @@ public interface ColoredItem {
         return -1;
     }
 
+    static boolean isDefaultColored(ItemStack stack) {
+        if (stack.getItem() instanceof ColoredItem coloredItem) {
+            return stack.getOrDefault(FactoryDataComponents.COLOR, coloredItem.getDefaultColor()) == coloredItem.getDefaultColor();
+        }
+
+        return true;
+    }
+
     static boolean hasColor(ItemStack stack) {
         if (stack.getItem() instanceof ColoredItem) {
             return stack.has(FactoryDataComponents.COLOR);

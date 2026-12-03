@@ -6,15 +6,27 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.references.BlockItemIds;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 
 import java.util.concurrent.CompletableFuture;
 
 class BlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
     public BlockTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
+    }
+
+    private static ResourceKey<Block> modKey(String namespace, String path) {
+        return ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(namespace, path));
+    }
+    private static TagKey<Block> modTag(String namespace, String path) {
+        return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(namespace, path));
     }
 
     @Override
@@ -34,6 +46,20 @@ class BlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .addOptionalTag(BlockTags.CONCRETE)
                 .addOptionalTag(BlockTags.CONCRETE_SLABS)
                 .addOptionalTag(BlockTags.CONCRETE_STAIRS)
+
+                .addOptionalTag(modTag("blockus", "patterned_wool"))
+                .addOptionalTag(modTag("blockus", "patterned_wool_stairs"))
+                .addOptionalTag(modTag("blockus", "patterned_wool_slabs"))
+                .addOptionalTag(modTag("blockus", "patterned_wool_carpets"))
+                .add(BlockItemIds.STONE_BRICKS)
+                .addOptionalTag(modTag("blockus", "dyed_stone_bricks"))
+                .addOptionalTag(modTag("blockus", "shingles"))
+                .addOptionalTag(modTag("blockus", "concrete_bricks"))
+                .addOptionalTag(modTag("blockus", "asphalt"))
+                .addOptionalTag(modTag("blockus", "neon"))
+                .addOptionalTag(modTag("blockus", "futurneo_blocks"))
+                .addOptionalTag(modTag("blockus", "redstone_lamps"))
+
         ;
 
         this.tag(FactoryBlockTags.CONVEYORS)

@@ -1,13 +1,13 @@
-package eu.pb4.polyfactory.item;
+package eu.pb4.polyfactory.item.tool;
 
+import eu.pb4.polyfactory.item.FactoryItems;
 import eu.pb4.polyfactory.item.util.ColoredItem;
 
 import eu.pb4.polyfactory.util.SimpleColoredItem;
-import eu.pb4.polymer.core.api.item.SimplePolymerItem;
 import eu.pb4.polyfactory.util.DyeColorExtra;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.entity.SignTextSlot;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +17,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ARGB;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
@@ -66,8 +65,6 @@ public class ArtificialDyeItem extends Item implements SignApplicator, SimpleCol
                 }
             }
             DyeColor dyeColor = DyeColor.WHITE;
-
-
 
             {
                 double distance = Float.MAX_VALUE;

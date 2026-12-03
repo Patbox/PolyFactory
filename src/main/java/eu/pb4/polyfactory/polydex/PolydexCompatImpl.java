@@ -165,11 +165,11 @@ public class PolydexCompatImpl {
                 return false;
             }
 
-            if (ColoredItem.hasColor(base) && !ColoredItem.hasColor(stack)) {
-                return true;
+            if (ColoredItem.hasColor(base) && ColoredItem.hasColor(stack) && !ColoredItem.isDefaultColored(stack)) {
+                return ColoredItem.getColor(base) == ColoredItem.getColor(stack);
             }
 
-            return ColoredItem.getColor(base) == ColoredItem.getColor(stack);
+            return true;
         }
 
         return polydexEntry.stack().matches(polydexStack, true);

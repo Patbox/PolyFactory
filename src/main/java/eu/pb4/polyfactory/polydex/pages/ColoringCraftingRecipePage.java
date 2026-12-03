@@ -33,4 +33,13 @@ public class ColoringCraftingRecipePage extends AbstractCraftingRecipePage<Color
 
         return SlotDisplay.Empty.INSTANCE;
     }
+
+    @Override
+    public boolean isOwner(MinecraftServer server, PolydexEntry entry) {
+        if (entry.stack().getBacking() instanceof ItemStack itemStack) {
+            return itemStack.is(this.recipe.input());
+        }
+
+        return super.isOwner(server, entry);
+    }
 }

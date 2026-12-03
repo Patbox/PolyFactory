@@ -21,6 +21,7 @@
 - Changed Grinder item model to include the grindstone wheel.
 - Changed locked, "can't progress recipe" and stress out smoke particles indicators to look nicer.
 - Concreate and Wool stairs and slabs are now dyable with Spray Can.
+- Sheep's wool and Dog/Cat's collar are now dyable with Spray Cans.
 - Fixed gui-openable blocks not respecting custom names set via an anvil.
 - Fixed Diesel Engine resetting its gear setting when loaded.
 - Fixed Cheese Wheel not dropping Cheese Wedges when mined.

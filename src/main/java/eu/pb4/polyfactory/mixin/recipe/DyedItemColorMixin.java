@@ -2,7 +2,7 @@ package eu.pb4.polyfactory.mixin.recipe;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
-import eu.pb4.polyfactory.item.ArtificialDyeItem;
+import eu.pb4.polyfactory.item.tool.ArtificialDyeItem;
 import eu.pb4.polyfactory.item.util.ColoredItem;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,7 +13,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.List;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.DyeItem;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
 
 @Mixin(DyedItemColor.class)
