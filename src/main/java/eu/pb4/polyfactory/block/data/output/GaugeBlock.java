@@ -235,7 +235,7 @@ public class GaugeBlock extends DataNetworkBlock implements FactoryBlock, Config
         }
 
         private float calculateAngle(float progress) {
-            return (Mth.clamp(-this.modifier.apply(progress) - this.position, -0.5f, 0.5f) * 2 * 125 * Mth.DEG_TO_RAD);
+            return (Math.clamp(-this.modifier.apply(progress) - this.position, -0.5f, 0.5f) * 2 * 125 * Mth.DEG_TO_RAD);
         }
 
         @Override

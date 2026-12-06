@@ -121,7 +121,7 @@ public class TrommelBlockEntity extends LockableBlockEntity implements MinimalWo
 
         var requiredTime = self.currentRecipe.value().time(input);
 
-        self.model.setProgress(Mth.clamp((float) (self.process / requiredTime), 0, 1));
+        self.model.setProgress(Math.clamp((float) (self.process / requiredTime), 0, 1));
 
         if (self.process >= requiredTime) {
             var output = self.getOutputContainer();
@@ -142,7 +142,8 @@ public class TrommelBlockEntity extends LockableBlockEntity implements MinimalWo
                 }
             }
 
-            var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSoundType().getBreakSound() : SoundEvents.STONE_BREAK;
+            var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSounds(world).breakSound().orElse(SoundEvents.GRAVEL.breakSound().orElseThrow())
+                    : SoundEvents.GRAVEL.breakSound().orElseThrow();
             world.playSound(null, pos, sound, SoundSource.BLOCKS, 0.6f, 0.25f);
             self.process = 0;
             stack.shrink(1);
@@ -168,7 +169,8 @@ public class TrommelBlockEntity extends LockableBlockEntity implements MinimalWo
             self.speedScale = speed;
             if (speed > 0) {
                 if (world.getGameTime() % 15 == 0) {
-                    var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSoundType().getHitSound() : SoundEvents.STONE_HIT;
+                    var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSounds(world).hitSound().orElse(SoundEvents.GRAVEL.hitSound().orElseThrow())
+                            : SoundEvents.GRAVEL.hitSound().orElseThrow();
                     world.playSound(null, pos, sound, SoundSource.BLOCKS, 0.5f, 0.75f);
                 }
 
@@ -187,7 +189,7 @@ public class TrommelBlockEntity extends LockableBlockEntity implements MinimalWo
     }
 
     public static double getActiveStress(double minimalSpeed, double optimalSpeed, double speedScale) {
-        return Mth.clamp(optimalSpeed * speedScale,
+        return Math.clamp(optimalSpeed * speedScale,
                 minimalSpeed,
                 optimalSpeed
         ) * 0.7;
@@ -279,7 +281,7 @@ public class TrommelBlockEntity extends LockableBlockEntity implements MinimalWo
             this.setTitle(GuiTextures.GRINDER.apply(TrommelBlockEntity.this.getName()));
             this.setSlot(9, PolydexCompat.getButton(FactoryRecipeTypes.TROMMEL));
 
-            this.setSlot(4, new Slot(TrommelBlockEntity.this, 0, 0, 0));
+            this.setSlot(4, new Slot(TrommelBlockEntity.this, 0, 0, 0, Slot.Section.CONTAINER));
             this.setSlot(13, GuiTextures.PROGRESS_VERTICAL.get(progress()));
             this.setSlot(20, new FurnaceResultSlot(player, TrommelBlockEntity.this, 1, 1, 0));
             this.setSlot(21, new FurnaceResultSlot(player, TrommelBlockEntity.this, 2, 2, 0));
@@ -291,7 +293,7 @@ public class TrommelBlockEntity extends LockableBlockEntity implements MinimalWo
 
         private float progress() {
             return TrommelBlockEntity.this.currentRecipe != null
-                    ? (float) Mth.clamp(TrommelBlockEntity.this.process / TrommelBlockEntity.this.currentRecipe.value().time(new SingleRecipeInput(TrommelBlockEntity.this.stacks.getFirst())), 0, 1)
+                    ? (float) Math.clamp(TrommelBlockEntity.this.process / TrommelBlockEntity.this.currentRecipe.value().time(new SingleRecipeInput(TrommelBlockEntity.this.stacks.getFirst())), 0, 1)
                     : 0;
         }
 

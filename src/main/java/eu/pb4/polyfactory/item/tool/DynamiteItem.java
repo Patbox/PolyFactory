@@ -3,7 +3,7 @@ package eu.pb4.polyfactory.item.tool;
 import eu.pb4.polymer.core.api.item.SimplePolymerItem;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
-import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -20,8 +20,7 @@ import eu.pb4.polyfactory.other.FactorySoundEvents;
 public class DynamiteItem extends SimplePolymerItem implements ProjectileItem {
 
     public DynamiteItem(Item.Properties settings) {
-        super(settings);
-        DispenserBlock.registerBehavior(this, new ProjectileDispenseBehavior(this));
+        super(settings.dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
     }
 
     @Override

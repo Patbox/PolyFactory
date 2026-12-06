@@ -406,7 +406,7 @@ public class MSpoutBlockEntity extends TallItemMachineBlockEntity implements Out
             this.updateTitleAndFluid();
             this.setSlot(9, PolydexCompat.getButton(FactoryRecipeTypes.SPOUT));
 
-            this.setSlot(9 + 3, new Slot(MSpoutBlockEntity.this, 0, 0, 0));
+            this.setSlot(9 + 3, new Slot(MSpoutBlockEntity.this, 0, 0, 0, Slot.Section.CONTAINER));
             this.setSlot(9 + 6, new FurnaceResultSlot(player, MSpoutBlockEntity.this, 1, 1, 0));
             this.setSlot(9 + 4, GuiTextures.PROGRESS_HORIZONTAL_OFFSET_RIGHT.get(progress()));
             this.open();
@@ -452,7 +452,7 @@ public class MSpoutBlockEntity extends TallItemMachineBlockEntity implements Out
             }
 
 
-            return (float) Mth.clamp(value, 0, 1);
+            return (float) Math.clamp(value, 0, 1);
         }
 
         @Override

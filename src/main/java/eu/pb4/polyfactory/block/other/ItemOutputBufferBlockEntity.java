@@ -193,12 +193,7 @@ public class ItemOutputBufferBlockEntity extends LockableBlockEntity implements 
             this.setTitle(ItemOutputBufferBlockEntity.this.getName());
 
             for (int i = 0; i < SIZE; i++) {
-                this.setSlot(i, new Slot(ItemOutputBufferBlockEntity.this.container, i, i, 0) {
-                    @Override
-                    public boolean mayPlace(ItemStack stack) {
-                        return mayPlace;
-                    }
-                });
+                this.setSlot(i, new Slot(ItemOutputBufferBlockEntity.this.container, i, i, 0, Slot.Section.CONTAINER));
             }
 
             this.open();

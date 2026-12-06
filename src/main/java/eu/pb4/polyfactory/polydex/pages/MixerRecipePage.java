@@ -173,8 +173,8 @@ public abstract class MixerRecipePage<T extends MixingRecipe> extends Prioritize
         layer.set(8, 2, PolydexCompatImpl.requiredRotation(this.getMinimumSpeed(), this.getOptimalSpeed(), MixerBlockEntity::getActiveStress));
         layer.set(5, 3, GuiElementBuilder.from(GuiTextures.EMPTY.asStack()).setName(REQUIRED_HEAT).asStack());
         layer.set(4, 3,
-                GuiTextures.TEMPERATURE_OFFSET_RIGHT.getNamed(Mth.clamp(getMinimumTemperature(), -1, 1), REQUIRED_HEAT),
-                GuiTextures.TEMPERATURE_OFFSET_RIGHT.getNamed(Mth.clamp(getMaxTemperature(), -1, 1), REQUIRED_HEAT));
+                GuiTextures.TEMPERATURE_OFFSET_RIGHT.getNamed(Math.clamp(getMinimumTemperature(), -1, 1), REQUIRED_HEAT),
+                GuiTextures.TEMPERATURE_OFFSET_RIGHT.getNamed(Math.clamp(getMaxTemperature(), -1, 1), REQUIRED_HEAT));
 
     }
 }

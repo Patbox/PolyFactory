@@ -156,7 +156,7 @@ public class RecordPlayerBlock extends DirectionalCabledDataProviderBlock {
                 }
 
                 handler.send(new ClientboundEntityPositionSyncPacket(this.soundSource.getEntityId(),
-                        new PositionPath.Linear(closest.add(0, Math.signum(closest.y - player.y) * (16 * 4 * (1 - volume) + 1), 0)), 0, 0, false));
+                        new PositionPath.Linear(closest.add(0, Math.signum(closest.y - player.y) * (16 * 4 * (1 - volume) + 1), 0)), 0, 0, 0, false));
             }
         }
     }

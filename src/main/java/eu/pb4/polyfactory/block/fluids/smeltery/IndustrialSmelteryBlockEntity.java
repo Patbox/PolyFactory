@@ -366,7 +366,7 @@ public class IndustrialSmelteryBlockEntity extends LockableBlockEntity implement
             super(MenuType.GENERIC_9x5, player, false);
             for (int y = 0; y < 3; y++) {
                 for (int x = 0; x < 3; x++) {
-                    var slot = new Slot(IndustrialSmelteryBlockEntity.this, y * 3 + x, x, y);
+                    var slot = new Slot(IndustrialSmelteryBlockEntity.this, y * 3 + x, x, y, Slot.Section.CONTAINER);
                     this.inputSlots.add(slot);
                     this.setSlot(9 * y + 1 + x, slot);
                 }
@@ -430,7 +430,7 @@ public class IndustrialSmelteryBlockEntity extends LockableBlockEntity implement
 
         private float fuelProgress() {
             return IndustrialSmelteryBlockEntity.this.fuelInitial > 0
-                    ? Mth.clamp(IndustrialSmelteryBlockEntity.this.fuelTicks / (float) IndustrialSmelteryBlockEntity.this.fuelInitial, 0, 1)
+                    ? Math.clamp(IndustrialSmelteryBlockEntity.this.fuelTicks / (float) IndustrialSmelteryBlockEntity.this.fuelInitial, 0, 1)
                     : 0;
         }
 

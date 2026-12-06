@@ -49,7 +49,7 @@ public class ChainItemDisplayElement extends LodItemDisplayElement {
 
         if (!pos.equals(this.lastSyncedPos)) {
             if (this.lastSyncedPos == null || this.forceSync) {
-                nearPacket = new ClientboundEntityPositionSyncPacket(this.getEntityId(), new PositionPath.Linear(pos), this.getYaw(), this.getPitch(), false);
+                nearPacket = new ClientboundEntityPositionSyncPacket(this.getEntityId(), new PositionPath.Linear(pos), this.getYaw(), this.getPitch(), this.getYaw(), false);
                 this.forceSync = false;
             } else {
                 nearPacket = VirtualEntityUtils.createMovePacket(this.getEntityId(), this.lastSyncedPos, pos, this.isRotationDirty(), this.getYaw(), this.getPitch());
@@ -62,7 +62,7 @@ public class ChainItemDisplayElement extends LodItemDisplayElement {
 
         if (this.farDistanceSquared != 0 && !pos.equals(this.lastSyncedPosMid) && (updateTick++) % 10 == 0) {
             if (this.lastSyncedPosMid == null || this.forceSyncMid) {
-                mediumPacket = new ClientboundEntityPositionSyncPacket(this.getEntityId(), new PositionPath.Linear(pos), this.getYaw(), this.getPitch(), false);
+                mediumPacket = new ClientboundEntityPositionSyncPacket(this.getEntityId(), new PositionPath.Linear(pos), this.getYaw(), this.getPitch(), this.getYaw(), false);
                 this.forceSyncMid = false;
             } else {
                 mediumPacket = VirtualEntityUtils.createMovePacket(this.getEntityId(), this.lastSyncedPosMid, pos, this.isRotationDirty(), this.getYaw(), this.getPitch());

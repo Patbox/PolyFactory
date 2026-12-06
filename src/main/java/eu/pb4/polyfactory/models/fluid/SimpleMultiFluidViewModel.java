@@ -49,7 +49,7 @@ public class SimpleMultiFluidViewModel {
     }
 
     private int textureId(float amount) {
-        return Mth.clamp(Math.round(amount * this.models.length), 0,  this.models.length - 1);
+        return Math.clamp(Math.round(amount * this.models.length), 0,  this.models.length - 1);
     }
 
     private void setLayer(FluidInstance<?> instance, float amount) {

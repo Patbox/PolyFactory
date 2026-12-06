@@ -112,7 +112,7 @@ public class PlanterBlockEntity extends LockableBlockEntity implements MinimalWo
         new Gui(playerEntity);
     }
 
-    public static <T extends BlockEntity> void ticker(Level world, BlockPos pos, BlockState state, T t) {
+    public static <T extends BlockEntity> void ticker(Level level, BlockPos pos, BlockState state, T t) {
         var self = (PlanterBlockEntity) t;
 
         if (self.isEmpty()) {
@@ -136,16 +136,16 @@ public class PlanterBlockEntity extends LockableBlockEntity implements MinimalWo
 
         var placableState = blockItem.getBlock().defaultBlockState();
 
-        var speed = Math.abs(RotationUser.getRotation((ServerLevel) world, pos).speed()) * Mth.DEG_TO_RAD * 2.5f;
+        var speed = Math.abs(RotationUser.getRotation((ServerLevel) level, pos).speed()) * Mth.DEG_TO_RAD * 2.5f;
 
         BlockPos place = null;
         for (var y = 0; y < 2; y++) {
             for (var mut : BlockPos.spiralAround(pos.below(y), self.radius, Direction.NORTH, Direction.WEST)) {
-                var targetState = world.getBlockState(mut);
+                var targetState = level.getBlockState(mut);
                 if ((targetState.isAir() || (targetState.canBeReplaced() && targetState.getFluidState().isEmpty()))
-                        && placableState.canSurvive(world, mut)
-                        && !world.getBlockState(mut.below()).is(placableState.getBlock())
-                        && CommonProtection.canPlaceBlock(world, mut, new NameAndId(self.owner == null ? FactoryUtil.GENERIC_PROFILE : self.owner), null)) {
+                        && placableState.canSurvive(level, mut)
+                        && !level.getBlockState(mut.below()).is(placableState.getBlock())
+                        && CommonProtection.canPlaceBlock(level, mut, new NameAndId(self.owner == null ? FactoryUtil.GENERIC_PROFILE : self.owner), null)) {
                     place = mut.immutable();
                     break;
                 }
@@ -177,11 +177,13 @@ public class PlanterBlockEntity extends LockableBlockEntity implements MinimalWo
         if (self.process >= 1) {
             self.process = 0;
             self.stress = 0;
-            world.setBlockAndUpdate(place, placableState);
+            level.setBlockAndUpdate(place, placableState);
             stack.shrink(1);
-            world.playSound(null, pos, placableState.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.5f, 1.0f);
-            world.gameEvent(GameEvent.BLOCK_PLACE, place, GameEvent.Context.of(placableState));
-            if (self.owner != null && world.getPlayerByUUID(self.owner.id()) instanceof ServerPlayer serverPlayer) {
+
+            var sounds = placableState.getSounds(level);
+            sounds.placeSound().ifPresent(x -> level.playSound(null, pos, x, SoundSource.BLOCKS, 0.5f, 1.0f));
+            level.gameEvent(GameEvent.BLOCK_PLACE, place, GameEvent.Context.of(placableState));
+            if (self.owner != null && level.getPlayerByUUID(self.owner.id()) instanceof ServerPlayer serverPlayer) {
                 TriggerCriterion.trigger(serverPlayer, FactoryTriggers.PLANTER_PLANTS);
             }
             self.setChanged();

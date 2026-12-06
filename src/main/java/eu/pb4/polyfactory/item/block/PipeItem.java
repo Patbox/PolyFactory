@@ -16,7 +16,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -55,8 +54,11 @@ public class PipeItem extends ColoredDownsampledBlockItem {
                     }
                 }
 
-                SoundType blockSoundGroup = blockState2.getSoundType();
-                world.playSound(null, blockPos, this.getPlaceSound(this.getBlock().defaultBlockState()), SoundSource.BLOCKS, (blockSoundGroup.getVolume() + 1.0F) / 2.0F, blockSoundGroup.getPitch() * 0.8F);
+                var blockSoundGroup = blockState2.getSounds(context.getLevel());
+                var placeSounds = this.getPlaceSound(blockSoundGroup);
+                if (placeSounds != null) {
+                    world.playSound(null, blockPos, this.getPlaceSound(blockSoundGroup), SoundSource.BLOCKS, (blockSoundGroup.volume() + 1.0F) / 2.0F, blockSoundGroup.pitch() * 0.8F);
+                }
                 world.gameEvent(GameEvent.BLOCK_PLACE, blockPos, GameEvent.Context.of(playerEntity, blockState2));
                 itemStack.consume(1, playerEntity);
                 return InteractionResult.SUCCESS_SERVER;

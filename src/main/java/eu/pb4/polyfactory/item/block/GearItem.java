@@ -23,7 +23,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
@@ -93,10 +92,12 @@ public class GearItem extends FactoryBlockItem {
                 CriteriaTriggers.PLACED_BLOCK.trigger(player, context.getClickedPos(), context.getItemInHand());
             }
 
-
-            SoundType blockSoundGroup = newState.getSoundType();
-            context.getLevel().playSound(null, context.getClickedPos(), this.getPlaceSound(newState), SoundSource.BLOCKS,
-                    (blockSoundGroup.getVolume() + 1.0F) / 2.0F, blockSoundGroup.getPitch() * 0.8F);
+            var blockSoundGroup = newState.getSounds(context.getLevel());
+            var placeSounds = this.getPlaceSound(blockSoundGroup);
+            if (placeSounds != null) {
+                context.getLevel().playSound(null, context.getClickedPos(), placeSounds, SoundSource.BLOCKS,
+                        (blockSoundGroup.volume() + 1.0F) / 2.0F, blockSoundGroup.pitch() * 0.8F);
+            }
             context.getLevel().gameEvent(GameEvent.BLOCK_PLACE, context.getClickedPos(), GameEvent.Context.of(context.getPlayer(), newState));
             context.getItemInHand().consume(1, context.getPlayer());
 

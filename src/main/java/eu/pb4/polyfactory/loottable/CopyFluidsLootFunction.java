@@ -6,6 +6,7 @@ import eu.pb4.polyfactory.item.FactoryDataComponents;
 import eu.pb4.polyfactory.item.component.FluidComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
@@ -30,5 +31,10 @@ public class CopyFluidsLootFunction implements LootItemFunction {
         }
 
         return stack;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
+
     }
 }

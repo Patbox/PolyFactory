@@ -2,10 +2,7 @@ package eu.pb4.polyfactory.fluid.world;
 
 import eu.pb4.polyfactory.block.fluids.FluidOutput;
 import eu.pb4.polyfactory.block.fluids.transport.PipeBaseBlock;
-import eu.pb4.polyfactory.fluid.FactoryFluids;
-import eu.pb4.polyfactory.fluid.FluidBehaviours;
-import eu.pb4.polyfactory.fluid.FluidContainer;
-import eu.pb4.polyfactory.fluid.FluidInstance;
+import eu.pb4.polyfactory.fluid.*;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -71,19 +68,8 @@ public final class FluidWorldPullInteraction {
 
         if (pulledBlockState == this.getPullState(direction)) {
             if (!pulledBlockState.getFluidState().isEmpty() && !(pulledBlockState.getBlock() instanceof PipeBaseBlock)) {
-                Fluid stillFluid = null;
-                Fluid flowingFluid = null;
-                FluidInstance<?> fluidType = null;
-
-                if (pulledBlockState.getFluidState().is(FluidTags.WATER)) {
-                    fluidType = FactoryFluids.WATER.defaultInstance();
-                    stillFluid = Fluids.WATER;
-                    flowingFluid = Fluids.FLOWING_WATER;
-                } else if (pulledBlockState.getFluidState().is(FluidTags.LAVA)) {
-                    fluidType = FactoryFluids.LAVA.defaultInstance();
-                    stillFluid = Fluids.LAVA;
-                    flowingFluid = Fluids.FLOWING_LAVA;
-                }
+                Fluid fluid = pulledBlockState.getFluidState().getType();
+                FluidInstance<?> fluidType = FluidType.get(fluid).defaultInstance();
 
                 if (fluidType != null) {
                     var maxFlow = fluidType.getMaxFlow(world);
@@ -95,21 +81,21 @@ public final class FluidWorldPullInteraction {
                         var mut2 = mut.mutable();
                         BlockState currentState = pulledBlockState;
                         while (true) {
-                            if (currentState.getFluidState().is(stillFluid) || currentState.getFluidState().is(flowingFluid)) {
+                            if (currentState.getFluidState().is(fluid) || currentState.getFluidState().isSource()) {
                                 mut2.set(mut);
                                 var nextState = world.getBlockState(mut2.move(Direction.UP));
 
-                                if (nextState.getFluidState().is(stillFluid) || nextState.getFluidState().is(flowingFluid)) {
+                                if (nextState.getFluidState().is(fluid)) {
                                     mut.set(mut2);
                                     currentState = nextState;
                                     continue;
-                                } else if (currentState.getFluidState().is(flowingFluid)) {
+                                } else if (currentState.getFluidState().is(fluid) && !currentState.getFluidState().isSource()) {
                                     int level = currentState.getFluidState().getAmount();
                                     boolean found = false;
                                     mut2.set(mut);
                                     for (var testDir : Direction.Plane.HORIZONTAL) {
                                         nextState = world.getBlockState(mut2.move(testDir));
-                                        if ((nextState.getFluidState().is(stillFluid) || nextState.getFluidState().is(flowingFluid)) && level < nextState.getFluidState().getAmount()) {
+                                        if (nextState.getFluidState().is(fluid)  && level < nextState.getFluidState().getAmount()) {
                                             mut.set(mut2);
                                             level = nextState.getFluidState().getAmount();
                                             currentState = nextState;

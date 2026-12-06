@@ -553,7 +553,7 @@ public class ConveyorBlock extends RotationalNetworkBlock implements FactoryBloc
                 case POSITIVE -> sticky ? ConveyorModels.ANIMATION_UP_STICKY : ConveyorModels.ANIMATION_UP;
                 case NEGATIVE -> sticky ? ConveyorModels.ANIMATION_DOWN_STICKY : ConveyorModels.ANIMATION_DOWN;
                 default -> sticky ? ConveyorModels.ANIMATION_REGULAR_STICKY : ConveyorModels.ANIMATION_REGULAR;
-            })[getModelId(state)][(int) Math.ceil(Mth.clamp(speed * ConveyorModels.FRAMES * 15, 0, ConveyorModels.FRAMES))]).get();
+            })[getModelId(state)][(int) Math.ceil(Math.clamp(speed * ConveyorModels.FRAMES * 15, 0, ConveyorModels.FRAMES))]).get();
         }
 
         private ItemStack getFastModel(DirectionValue directionValue, boolean sticky, BlockState state) {
@@ -635,7 +635,7 @@ public class ConveyorBlock extends RotationalNetworkBlock implements FactoryBloc
 
         private Vec3 calculatePos(double delta) {
             if (this.value.stack) {
-                var visualDelta = Mth.clamp(delta, 0, 1);
+                var visualDelta = Math.clamp(delta, 0, 1);
                 Vec3i vec3i = this.direction.getUnitVec3i();
 
                 return new Vec3(
@@ -645,12 +645,12 @@ public class ConveyorBlock extends RotationalNetworkBlock implements FactoryBloc
                 ).add(this.getPos());
 
             } else {
-                var visualDelta = Mth.clamp(delta - 0.5, -0.5, 0.5);
+                var visualDelta = Math.clamp(delta - 0.5, -0.5, 0.5);
                 Vec3i vec3i = this.direction.getUnitVec3i();
 
                 return new Vec3(
                         (vec3i.getX() * visualDelta),
-                        Mth.clamp(this.value.value * visualDelta, -1f, 0f) + 1.05,
+                        Math.clamp(this.value.value * visualDelta, -1f, 0f) + 1.05,
                         (vec3i.getZ() * visualDelta)
                 ).add(this.getPos());
             }

@@ -483,7 +483,7 @@ public class MDrainBlockEntity extends TallItemMachineBlockEntity implements Flu
             this.setSlot(6 + 1 * 9, fluidSlot);
             this.setSlot(6 + 2 * 9, fluidSlot);
 
-            this.setSlot(2, new Slot(MDrainBlockEntity.this, 0, 0, 0));
+            this.setSlot(2, new Slot(MDrainBlockEntity.this, 0, 0, 0, Slot.Section.CONTAINER));
             this.setSlot(9 + 5, new FurnaceResultSlot(player, MDrainBlockEntity.this, 1, 1, 0));
             this.setSlot(9 * 2 + 2, new TagLimitedSlot(MDrainBlockEntity.this, 2, FactoryItemTags.DRAIN_CATALYST) {
                 @Override

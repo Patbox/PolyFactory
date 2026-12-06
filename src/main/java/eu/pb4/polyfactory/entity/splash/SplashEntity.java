@@ -6,6 +6,7 @@ import eu.pb4.polyfactory.entity.FluidDataOwner;
 import eu.pb4.polyfactory.fluid.FluidType;
 import eu.pb4.polyfactory.mixin.ProjectileAccessor;
 import eu.pb4.polyfactory.models.FactoryModels;
+import eu.pb4.polyfactory.other.FactorySoundEvents;
 import eu.pb4.polyfactory.util.FactoryUtil;
 import eu.pb4.polymer.core.api.entity.PolymerEntity;
 import eu.pb4.polymer.virtualentity.api.data.DisplayEntityData;
@@ -229,12 +230,12 @@ public abstract class SplashEntity<T> extends Projectile implements PolymerEntit
 
     @Override
     protected SoundEvent getSwimSplashSound() {
-        return SoundEvents.EMPTY;
+        return FactorySoundEvents.EMPTY;
     }
 
     @Override
     protected SoundEvent getSwimHighSpeedSplashSound() {
-        return SoundEvents.EMPTY;
+        return FactorySoundEvents.EMPTY;
     }
 
     protected NameAndId getProfile() {

@@ -286,7 +286,7 @@ public class PrimitiveSmelteryBlockEntity extends LockableBlockEntity implements
 
         public Gui(ServerPlayer player) {
             super(MenuType.GENERIC_9x3, player, false);
-            this.inputSlot = new Slot(PrimitiveSmelteryBlockEntity.this, 0, 0, 0);
+            this.inputSlot = new Slot(PrimitiveSmelteryBlockEntity.this, 0, 0, 0, Slot.Section.CONTAINER);
             this.fuelSlot = new FuelSlot(PrimitiveSmelteryBlockEntity.this, 1);
             this.setSlot(2, this.inputSlot);
             this.setSlot(9 * 2 + 2, this.fuelSlot);
@@ -325,14 +325,14 @@ public class PrimitiveSmelteryBlockEntity extends LockableBlockEntity implements
         }
 
         private void updateSmeltingProgress() {
-            var progress = Mth.clamp((float) PrimitiveSmelteryBlockEntity.this.progress / PrimitiveSmelteryBlockEntity.this.progressEnd, 0, 1);
+            var progress = Math.clamp((float) PrimitiveSmelteryBlockEntity.this.progress / PrimitiveSmelteryBlockEntity.this.progressEnd, 0, 1);
             this.setSlot(9 + 3, GuiTextures.PROGRESS_HORIZONTAL_OFFSET_RIGHT.get(progress));
         }
 
 
         private float fuelProgress() {
             return PrimitiveSmelteryBlockEntity.this.fuelInitial > 0
-                    ? Mth.clamp(PrimitiveSmelteryBlockEntity.this.fuelTicks / (float) PrimitiveSmelteryBlockEntity.this.fuelInitial, 0, 1)
+                    ? Math.clamp(PrimitiveSmelteryBlockEntity.this.fuelTicks / (float) PrimitiveSmelteryBlockEntity.this.fuelInitial, 0, 1)
                     : 0;
         }
 

@@ -40,7 +40,7 @@ public record CapacityData(long stored, long capacity) implements DataContainer 
 
     @Override
     public int asRedstoneOutput() {
-        return (int) Mth.clamp((15 * this.stored / this.capacity), 0, 15);
+        return (int) Math.clamp((15 * this.stored / this.capacity), 0, 15);
     }
 
     @Override

@@ -40,8 +40,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -63,16 +63,16 @@ public class FactoryBlocks {
     public static final FunnelBlock FUNNEL = register(FactoryBlockIds.FUNNEL, BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_TRAPDOOR).noOcclusion(), FunnelBlock::new);
     public static final SlotAwareFunnelBlock SLOT_AWARE_FUNNEL = register(FactoryBlockIds.SLOT_AWARE_FUNNEL, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_TRAPDOOR).noOcclusion(), SlotAwareFunnelBlock::new);
     public static final SplitterBlock SPLITTER = register(FactoryBlockIds.SPLITTER, settings -> new SplitterBlock(settings.mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
-            .requiresCorrectToolForDrops().strength(3.3F).noOcclusion().sound(SoundType.IRON)));
-    public static final FanBlock FAN = register(FactoryBlockIds.FAN, settings -> new FanBlock(settings.noOcclusion().destroyTime(3).sound(SoundType.IRON).requiresCorrectToolForDrops()));
+            .requiresCorrectToolForDrops().strength(3.3F).noOcclusion().sound(BlockSoundSets.IRON)));
+    public static final FanBlock FAN = register(FactoryBlockIds.FAN, settings -> new FanBlock(settings.noOcclusion().destroyTime(3).sound(BlockSoundSets.IRON).requiresCorrectToolForDrops()));
     public static final EjectorBlock EJECTOR = register(FactoryBlockIds.EJECTOR, BlockBehaviour.Properties.ofFullCopy(FAN), EjectorBlock::new);
     public static final SelectivePassthroughBlock METAL_GRID = register(FactoryBlockIds.METAL_GRID, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(4.0F, 3.0F).noOcclusion(), SelectivePassthroughBlock::new);
     public static final HandCrankBlock HAND_CRANK = register(FactoryBlockIds.HAND_CRANK, settings -> new HandCrankBlock(settings.destroyTime(1).noOcclusion()));
     public static final SteamEngineBlock STEAM_ENGINE = register(FactoryBlockIds.STEAM_ENGINE, BlockBehaviour.Properties.ofFullCopy(SPLITTER).strength(4F).noOcclusion(), SteamEngineBlock::new);
     public static final DieselEngineBlock DIESEL_ENGINE = register(FactoryBlockIds.DIESEL_ENGINE, BlockBehaviour.Properties.ofFullCopy(SPLITTER).strength(3F).noOcclusion(), DieselEngineBlock::new);
 
-    public static final GrinderBlock GRINDER = register(FactoryBlockIds.GRINDER, BlockBehaviour.Properties.ofFullCopy(SPLITTER).sound(SoundType.WOOD), GrinderBlock::new);
-    public static final SawmillBlock SAWMILL = register(FactoryBlockIds.SAWMILL, BlockBehaviour.Properties.ofFullCopy(SPLITTER).sound(SoundType.WOOD), SawmillBlock::new);
+    public static final GrinderBlock GRINDER = register(FactoryBlockIds.GRINDER, BlockBehaviour.Properties.ofFullCopy(SPLITTER).sound(BlockSoundSets.WOOD), GrinderBlock::new);
+    public static final SawmillBlock SAWMILL = register(FactoryBlockIds.SAWMILL, BlockBehaviour.Properties.ofFullCopy(SPLITTER).sound(BlockSoundSets.WOOD), SawmillBlock::new);
     public static final TrommelBlock TROMMEL = register(FactoryBlockIds.TROMMEL, BlockBehaviour.Properties.ofFullCopy(SPLITTER), TrommelBlock::new);
     public static final PressBlock PRESS = register(FactoryBlockIds.PRESS, BlockBehaviour.Properties.ofFullCopy(SPLITTER), PressBlock::new);
     public static final MixerBlock MIXER = register(FactoryBlockIds.MIXER, BlockBehaviour.Properties.ofFullCopy(SPLITTER), MixerBlock::new);
@@ -83,7 +83,7 @@ public class FactoryBlocks {
     public static final PlanterBlock PLANTER = register(FactoryBlockIds.PLANTER, BlockBehaviour.Properties.ofFullCopy(SPLITTER), PlanterBlock::new);
     public static final AxleBlock AXLE = register(FactoryBlockIds.AXLE, BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD), settings -> new AxleBlock(settings.strength(2.5F).noOcclusion().isSuffocating(Blocks::never)));
     public static final ChainDriveBlock CHAIN_DRIVE = register(FactoryBlockIds.CHAIN_DRIVE, BlockBehaviour.Properties.ofFullCopy(AXLE), ChainDriveBlock::new);
-    public static final AxleWithGearBlock AXLE_WITH_GEAR = register(FactoryBlockIds.AXLE_WITH_GEAR, BlockBehaviour.Properties.ofFullCopy(AXLE).sound(SoundType.IRON), AxleWithGearBlock::new);
+    public static final AxleWithGearBlock AXLE_WITH_GEAR = register(FactoryBlockIds.AXLE_WITH_GEAR, BlockBehaviour.Properties.ofFullCopy(AXLE).sound(BlockSoundSets.IRON), AxleWithGearBlock::new);
     public static final AxleWithLargeGearBlock AXLE_WITH_LARGE_GEAR = register(FactoryBlockIds.AXLE_WITH_LARGE_GEAR, BlockBehaviour.Properties.ofFullCopy(AXLE_WITH_GEAR), AxleWithLargeGearBlock::new);
     public static final TurntableBlock TURNTABLE = register(FactoryBlockIds.TURNTABLE, BlockBehaviour.Properties.ofFullCopy(AXLE), TurntableBlock::new);
     public static final GearboxBlock GEARBOX = register(FactoryBlockIds.GEARBOX, BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD), settings -> new GearboxBlock(settings.strength(2.5F).noOcclusion()));
@@ -94,8 +94,8 @@ public class FactoryBlocks {
     public static final DeepStorageContainerBlock DEEP_STORAGE_CONTAINER = register(FactoryBlockIds.DEEP_STORAGE_CONTAINER, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion(), DeepStorageContainerBlock::new);
     public static final ItemOutputBufferBlock ITEM_OUTPUT_BUFFER = register(FactoryBlockIds.ITEM_OUTPUT_BUFFER, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion(), ItemOutputBufferBlock::new);
     public static final ItemPackerBlock ITEM_PACKER = register(FactoryBlockIds.ITEM_PACKER, BlockBehaviour.Properties.ofFullCopy(SPLITTER), ItemPackerBlock::new);
-    public static final CableBlock CABLE = register(FactoryBlockIds.CABLE, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).sound(SoundType.WOOL), settings -> new CableBlock(settings.instabreak().noOcclusion()));
-    public static final GatedCableBlock GATED_CABLE = register(FactoryBlockIds.GATED_CABLE, BlockBehaviour.Properties.ofFullCopy(SPLITTER).strength(2.2F).sound(SoundType.STONE), GatedCableBlock::new);
+    public static final CableBlock CABLE = register(FactoryBlockIds.CABLE, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).sound(BlockSoundSets.WOOL), settings -> new CableBlock(settings.instabreak().noOcclusion()));
+    public static final GatedCableBlock GATED_CABLE = register(FactoryBlockIds.GATED_CABLE, BlockBehaviour.Properties.ofFullCopy(SPLITTER).strength(2.2F).sound(BlockSoundSets.STONE), GatedCableBlock::new);
     public static final Map<Block, WallWithCableBlock> WALL_WITH_CABLE = WallWithCableBlock.MAP;
     public static final DirectionalCabledDataProviderBlock ITEM_COUNTER = register(FactoryBlockIds.ITEM_COUNTER, BlockBehaviour.Properties.ofFullCopy(SPLITTER), DirectionalCabledDataProviderBlock::new);
 
@@ -157,14 +157,14 @@ public class FactoryBlocks {
     public static final RedstoneValvePipeBlock REDSTONE_VALVE_PIPE = register(FactoryBlockIds.REDSTONE_VALVE_PIPE, BlockBehaviour.Properties.ofFullCopy(PIPE), settings -> new RedstoneValvePipeBlock(settings.noOcclusion()));
     public static final SmartValvePipeBlock SMART_VALVE_PIPE = register(FactoryBlockIds.SMART_VALVE_PIPE, BlockBehaviour.Properties.ofFullCopy(PIPE), settings -> new SmartValvePipeBlock(settings.noOcclusion()));
     public static final Map<Block, PipeInWallBlock> WALL_WITH_PIPE = PipeInWallBlock.MAP;
-    public static final SmelteryCoreBlock SMELTERY_CORE = register(FactoryBlockIds.SMELTERY_CORE, BlockBehaviour.Properties.ofFullCopy(STEAM_ENGINE).sound(SoundType.DEEPSLATE_BRICKS), SmelteryCoreBlock::new);
+    public static final SmelteryCoreBlock SMELTERY_CORE = register(FactoryBlockIds.SMELTERY_CORE, BlockBehaviour.Properties.ofFullCopy(STEAM_ENGINE).sound(BlockSoundSets.DEEPSLATE_BRICKS), SmelteryCoreBlock::new);
 
     public static final IndustrialSmelteryBlock SMELTERY = register(FactoryBlockIds.SMELTERY, BlockBehaviour.Properties.ofFullCopy(SMELTERY_CORE).noLootTable().lightLevel(x -> x.getValue(IndustrialSmelteryBlock.LIT) ? 14 : 0), IndustrialSmelteryBlock::new);
-    public static final PrimitiveSmelteryBlock PRIMITIVE_SMELTERY = register(FactoryBlockIds.PRIMITIVE_SMELTERY, BlockBehaviour.Properties.ofFullCopy(SMELTERY_CORE).sound(SoundType.STONE)
+    public static final PrimitiveSmelteryBlock PRIMITIVE_SMELTERY = register(FactoryBlockIds.PRIMITIVE_SMELTERY, BlockBehaviour.Properties.ofFullCopy(SMELTERY_CORE).sound(BlockSoundSets.STONE)
             .lightLevel(x -> x.getValue(PrimitiveSmelteryBlock.LIT) ? 8 : 0), PrimitiveSmelteryBlock::new);
     public static final CastingTableBlock CASTING_TABLE = register(FactoryBlockIds.CASTING_TABLE, BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON), CastingTableBlock::new);
     public static final CastingCauldronBlock CASTING_CAULDRON = register(FactoryBlockIds.CASTING_CAULDRON, BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON).overrideLootTable(Blocks.CAULDRON.getLootTable()), CastingCauldronBlock::new);
-    public static final FaucetBlock FAUCET = register(FactoryBlockIds.FAUCET, BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON).sound(SoundType.COPPER), FaucetBlock::new);
+    public static final FaucetBlock FAUCET = register(FactoryBlockIds.FAUCET, BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON).sound(BlockSoundSets.COPPER), FaucetBlock::new);
     public static final PumpBlock PUMP = register(FactoryBlockIds.PUMP, BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()), settings -> new PumpBlock(settings.noOcclusion()));
     public static final NozzleBlock NOZZLE = register(FactoryBlockIds.NOZZLE, BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()), settings -> new NozzleBlock(settings.noOcclusion()));
     public static final DrainBlock DRAIN = register(FactoryBlockIds.DRAIN, BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()), settings -> new DrainBlock(settings.noOcclusion()));
@@ -173,7 +173,7 @@ public class FactoryBlocks {
     public static final CreativeDrainBlock CREATIVE_DRAIN = register(FactoryBlockIds.CREATIVE_DRAIN, BlockBehaviour.Properties.ofFullCopy(DRAIN), settings -> new CreativeDrainBlock(settings.noLootTable().strength(-1)));
     public static final FluidTankBlock FLUID_TANK = register(FactoryBlockIds.FLUID_TANK, BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()), settings -> new FluidTankBlock(settings.noOcclusion()));
     public static final PortableFluidTankBlock PORTABLE_FLUID_TANK = register(FactoryBlockIds.PORTABLE_FLUID_TANK, settings -> new PortableFluidTankBlock(settings
-            .mapColor(MapColor.COLOR_ORANGE).strength(2.0F).noOcclusion().sound(SoundType.COPPER).pushReaction(PushReaction.POPPED)));
+            .mapColor(MapColor.COLOR_ORANGE).strength(2.0F).noOcclusion().sound(BlockSoundSets.COPPER).pushReaction(PushReaction.POPPED)));
 
     public static final SimpleFastBlock STEEL_BLOCK = register(FactoryBlockIds.STEEL_BLOCK, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK), SimpleFastBlock::create);
     public static final TpsProviderBlock TPS_PROVIDER = register(FactoryBlockIds.TPS_PROVIDER, BlockBehaviour.Properties.ofFullCopy(Blocks.COMMAND_BLOCK).noOcclusion(), TpsProviderBlock::new);

@@ -24,7 +24,7 @@ import it.unimi.dsi.fastutil.ints.IntList;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.dispenser.ShulkerBoxDispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -48,8 +48,7 @@ import java.util.Optional;
 
 public class PortableFluidTankBlockItem extends FactoryBlockItem {
     public <T extends Block & PolymerBlock> PortableFluidTankBlockItem(T block, Properties settings) {
-        super(block, settings);
-        DispenserBlock.registerBehavior(this, new ShulkerBoxDispenseBehavior());
+        super(block, settings.dispensed(DispenseBehaviorIds.SHULKER_BOX));
     }
 
     public static void createItemAsset(ResourcePackBuilder builder) {

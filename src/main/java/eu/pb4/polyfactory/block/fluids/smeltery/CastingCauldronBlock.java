@@ -163,10 +163,10 @@ public class CastingCauldronBlock extends Block implements PolymerBlock, BlockWi
                 this.fluid.setTranslation(new Vector3f(0, -0.5f, 0));
             } else {
                 var isSolid = process > 0.5 && isCooling;
-                var value = Mth.clamp((float) (isSolid ? ((process - 0.50f) / 0.50f) : (1 - (process) / 0.50f)), 0, 1);
+                var value = Math.clamp((float) (isSolid ? ((process - 0.50f) / 0.50f) : (1 - (process) / 0.50f)), 0, 1);
                 var color = isCooling ? ARGB.colorFromFloat(1, 1f, 0.6f + value * 0.4f, 0.5f + value * 0.5f) : 0xFFFFFF;
                 this.fluid.setItem(FactoryModels.FLUID_FLAT_FULL_SPOUT.get(castingFluid, color, isSolid));
-                this.fluid.setTranslation(new Vector3f(0, (float) ((isCooling ? 1 : Mth.clamp(process, 0, 1)) - 0.5) * 12 / 16f + 2 / 16f, 0));
+                this.fluid.setTranslation(new Vector3f(0, (float) ((isCooling ? 1 : Math.clamp(process, 0, 1)) - 0.5) * 12 / 16f + 2 / 16f, 0));
             }
             if (process > this.progress && !isCooling) {
                 this.fluid.startInterpolationIfDirty();

@@ -8,20 +8,24 @@ import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.factorytools.api.virtualentity.LodItemDisplayElement;
 import eu.pb4.polymer.virtualentity.impl.HolderHolder;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.server.permissions.PermissionLevel;
 
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import static eu.pb4.polyfactory.ModInit.id;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
@@ -35,10 +39,10 @@ public class FactoryCommands {
                 //.executes(FactoryCommands::about)
                 .then(literal("wiki").executes(FactoryCommands::wiki))
                 .then(literal("debug")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(PermissionPredicates.require(id("debug_commands"), PermissionLevel.GAMEMASTERS))
                         .then(literal("list_models").executes(FactoryCommands::listModels))
                         .then(literal("enable_lod")
-                                .then(argument("enable", BoolArgumentType.bool())
+                                .then(argument("enable", BooleanArgument.bool())
                                         .executes(FactoryCommands::enableLod)
                                 )
                         )
@@ -61,7 +65,7 @@ public class FactoryCommands {
     }
 
     private static int enableLod(CommandContext<CommandSourceStack> context) {
-        LodItemDisplayElement.isEnabled = BoolArgumentType.getBool(context, "enable");
+        LodItemDisplayElement.isEnabled = BooleanArgument.getBool(context, "enable");
         LodItemDisplayElement.isDisabled = !LodItemDisplayElement.isEnabled;
         context.getSource().sendSuccess(() -> Component.literal("Model LOD: " + LodItemDisplayElement.isEnabled), false);
         return 0;

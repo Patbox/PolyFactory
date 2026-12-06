@@ -430,14 +430,14 @@ public class FermenterBlockEntity extends TallItemMachineBlockEntity implements 
             this.setSlot(7 + 9, fluidSlot);
             this.setSlot(7 + 9 * 2, fluidSlot);
 
-            this.setSlot(1, new Slot(FermenterBlockEntity.this, 0, 0, 0));
-            this.setSlot(2, new Slot(FermenterBlockEntity.this, 1, 1, 0));
-            this.setSlot(3, new Slot(FermenterBlockEntity.this, 2, 2, 0));
-            this.setSlot(1 + 9, new Slot(FermenterBlockEntity.this, 3, 3, 0));
-            this.setSlot(2 + 9, new Slot(FermenterBlockEntity.this, 4, 4, 0));
-            this.setSlot(3 + 9, new Slot(FermenterBlockEntity.this, 5, 5, 0));
+            this.setSlot(1, new Slot(FermenterBlockEntity.this, 0, 0, 0, Slot.Section.CONTAINER));
+            this.setSlot(2, new Slot(FermenterBlockEntity.this, 1, 1, 0, Slot.Section.CONTAINER));
+            this.setSlot(3, new Slot(FermenterBlockEntity.this, 2, 2, 0, Slot.Section.CONTAINER));
+            this.setSlot(1 + 9, new Slot(FermenterBlockEntity.this, 3, 3, 0, Slot.Section.CONTAINER));
+            this.setSlot(2 + 9, new Slot(FermenterBlockEntity.this, 4, 4, 0, Slot.Section.CONTAINER));
+            this.setSlot(3 + 9, new Slot(FermenterBlockEntity.this, 5, 5, 0, Slot.Section.CONTAINER));
 
-            this.setSlot(2 * 9 + 2, GuiTextures.TEMPERATURE.getNamed(Mth.clamp(FermenterBlockEntity.this.temperature, -1, 1), CURRENT_HEAT));
+            this.setSlot(2 * 9 + 2, GuiTextures.TEMPERATURE.getNamed(Math.clamp(FermenterBlockEntity.this.temperature, -1, 1), CURRENT_HEAT));
 
             this.setSlot(5, new FurnaceResultSlot(player, FermenterBlockEntity.this, 6, 3, 0));
             this.setSlot(6, new FurnaceResultSlot(player, FermenterBlockEntity.this, 7, 3, 0));
@@ -497,7 +497,7 @@ public class FermenterBlockEntity extends TallItemMachineBlockEntity implements 
             }
 
             this.updateFermentingProgress();
-            this.setSlot(2 * 9 + 2, GuiTextures.TEMPERATURE.getNamed(Mth.clamp(FermenterBlockEntity.this.temperature, -1, 1), CURRENT_HEAT));
+            this.setSlot(2 * 9 + 2, GuiTextures.TEMPERATURE.getNamed(Math.clamp(FermenterBlockEntity.this.temperature, -1, 1), CURRENT_HEAT));
             super.onTick();
         }
     }

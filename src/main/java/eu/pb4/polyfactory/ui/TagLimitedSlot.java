@@ -10,7 +10,7 @@ public class TagLimitedSlot extends Slot {
     private final TagKey<Item> tagKey;
 
     public TagLimitedSlot(Container inventory, int index, TagKey<Item> tagKey) {
-        super(inventory, index, index, 0);
+        super(inventory, index, index, 0, Section.CONTAINER);
         this.tagKey = tagKey;
     }
 

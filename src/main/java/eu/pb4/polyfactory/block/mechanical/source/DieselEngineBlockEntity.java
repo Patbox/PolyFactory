@@ -115,7 +115,7 @@ public class DieselEngineBlockEntity extends LockableBlockEntity implements Flui
             return;
         }
 
-        if ((level.getGameTime() + pos.getX() * 3L + pos.getY() * 7L + pos.getZ() * 5L) % Mth.clamp(Math.round(2 / self.state), 1, 6) == 0) {
+        if ((level.getGameTime() + pos.getX() * 3L + pos.getY() * 7L + pos.getZ() * 5L) % Math.clamp(Math.round(2 / self.state), 1, 6) == 0) {
             var facing = state.getValue(DieselEngineBlock.FACING);
             var center = Vec3.atCenterOf(pos).add(0, facing.getAxis() == Direction.Axis.Y ? 3.5f / 16 : 2.5f / 16, 0);
 

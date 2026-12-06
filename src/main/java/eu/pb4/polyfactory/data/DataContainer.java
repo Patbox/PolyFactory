@@ -43,7 +43,7 @@ public interface DataContainer extends Comparable<DataContainer>, TooltipProvide
     }
 
     default int asRedstoneOutput() {
-        return (int) Mth.clamp(Math.abs(asLong()), 0, 15);
+        return (int) Math.clamp(Math.abs(asLong()), 0, 15);
     };
     default char padding() {
         return ' ';

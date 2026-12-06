@@ -220,7 +220,7 @@ public class BlueprintWorkbenchBlockEntity extends LockableBlockEntity implement
             });
 
             for (int i = 0; i < 9; i++) {
-                this.setSlot(i + 1, new Slot(be, i, 0, 0));
+                this.setSlot(i + 1, new Slot(be, i, 0, 0, Slot.Section.CONTAINER));
             }
             this.open();
         }

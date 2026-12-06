@@ -136,8 +136,8 @@ public abstract class FermenterRecipePage<T extends FermentingRecipe> extends Pr
 
         //layer.set(8, 2, PolydexCompatImpl.requiredRotation(this.getMinimumSpeed(), this.getOptimalSpeed(), FermenterBlockEntity::getActiveStress));
         layer.set(2, 3,
-                GuiTextures.TEMPERATURE.getNamed(Mth.clamp(getMinimumTemperature(), -1, 1), REQUIRED_HEAT),
-                GuiTextures.TEMPERATURE.getNamed(Mth.clamp(getMaxTemperature(), -1, 1), REQUIRED_HEAT));
+                GuiTextures.TEMPERATURE.getNamed(Math.clamp(getMinimumTemperature(), -1, 1), REQUIRED_HEAT),
+                GuiTextures.TEMPERATURE.getNamed(Math.clamp(getMaxTemperature(), -1, 1), REQUIRED_HEAT));
 
     }
 }

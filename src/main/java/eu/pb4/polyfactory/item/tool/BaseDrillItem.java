@@ -64,7 +64,7 @@ public class BaseDrillItem extends Item implements PolymerItem, CustomItemBroken
 
     public BaseDrillItem(Properties properties) {
         super(properties);
-        var model = properties.effectiveModel();
+        var model = properties.itemIdOrThrow().identifier();
 
         PolymerResourcePackUtils.RESOURCE_PACK_AFTER_INITIAL_CREATION_EVENT.register(builder -> setupModel(builder, model));
     }

@@ -50,12 +50,12 @@ public class TextTranslationUtils {
                     if (stringVisitable instanceof Component text1) {
                         visitText(lang, text1, visitor);
                     } else {
-                        stringVisitable.visit(visitor);
+                        stringVisitable.visitUnbounded(visitor);
                     }
                 });
             }
         } else {
-            text.getContents().visit(visitor);
+            text.getContents().visitUnbounded(visitor);
         }
         for (var s : text.getSiblings()) {
             visitText(lang, s, visitor);
@@ -78,12 +78,12 @@ public class TextTranslationUtils {
                     if (stringVisitable instanceof Component text1) {
                         visitText(lang, text1, visitor, style2);
                     } else {
-                        stringVisitable.visit(visitor, style2);
+                        stringVisitable.visitUnbounded(visitor, style2);
                     }
                 });
             }
         } else {
-            text.getContents().visit(visitor, style2);
+            text.getContents().visitUnbounded(visitor, style2);
         }
         for (var s : text.getSiblings()) {
             visitText(lang, s, visitor, style2);

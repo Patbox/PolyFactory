@@ -212,6 +212,6 @@ public class NozzleBlockEntity extends BlockEntity implements FluidInput.Contain
 
     @Override
     public float force() {
-        return (float) Mth.clamp(this.speed * 10, 0.4, 1);
+        return (float) Math.clamp(this.speed * 10, 0.4, 1);
     }
 }

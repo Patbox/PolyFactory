@@ -36,6 +36,8 @@ public interface FactorySoundEvents {
     Holder<SoundEvent> BLOCK_SPOUT_METAL_COOLED = ofEntry("block.spout.metal_cooled");
     SoundEvent ITEM_CANISTER_SHAKE_UP = of("item.canister.shake_up");
 
+    SoundEvent EMPTY = of("empty");
+
     static SoundEvent of(String path) {
         var obj = SoundEvent.createVariableRangeEvent(id(path));
         PolymerSoundEvent.registerOverlay(obj);

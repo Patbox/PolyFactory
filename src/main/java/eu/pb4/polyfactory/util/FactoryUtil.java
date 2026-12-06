@@ -28,6 +28,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.protocol.game.ClientboundAddEntityMotionPacket;
 import net.minecraft.network.protocol.game.ClientboundExplodePacket;
 import net.minecraft.network.protocol.game.ClientboundSoundEntityPacket;
 import net.minecraft.resources.Identifier;
@@ -286,8 +287,7 @@ public class FactoryUtil {
     }
 
     public static void sendVelocityDelta(ServerPlayer player, Vec3 delta) {
-        player.connection.send(new ClientboundExplodePacket(new Vec3(player.getX(), player.getY() - 9999, player.getZ()), 0, 0, Optional.of(delta),
-                ParticleTypes.BUBBLE, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY), WeightedList.of(), false));
+        player.connection.send(new ClientboundAddEntityMotionPacket(player.getId(), delta));
     }
 
     public static float wrap(float value, float min, float max) {

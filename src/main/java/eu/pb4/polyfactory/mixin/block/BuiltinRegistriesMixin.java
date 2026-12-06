@@ -10,8 +10,13 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 import net.minecraft.core.DefaultedRegistry;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.BuiltinRegistryBuilder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.references.BlockItemIds;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
@@ -22,16 +27,22 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(BuiltInRegistries.class)
+@Mixin(BuiltinRegistryBuilder.class)
 public class BuiltinRegistriesMixin {
     @Shadow
     @Final
-    public static DefaultedRegistry<Fluid> FLUID;
+    private WritableRegistry<WritableRegistry<?>> registry;
 
     @Inject(method = "freeze", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/Registry;freeze()Lnet/minecraft/core/Registry;", ordinal = 0))
-    private static void autoFluidInject(CallbackInfo ci) {
-        for (var fluid : FLUID) {
-            var key = FLUID.getKey(fluid);
+    private void autoFluidInject(CallbackInfo ci) {
+        if (!this.registry.containsKey(Registries.FLUID.identifier())) {
+            return;
+        }
+
+        var registry = (Registry<Fluid>) this.registry.getOrThrow((ResourceKey) Registries.FLUID).value();
+
+        for (var fluid : registry) {
+            var key = registry.getKey(fluid);
             if (!fluid.isSource(fluid.defaultFluidState()) || FluidType.get(fluid) != null || FactoryRegistries.FLUID_TYPES.containsKey(key)) {
                 continue;
             }
@@ -50,9 +61,10 @@ public class BuiltinRegistriesMixin {
                     .soundEvents(FluidVariantAttributes.getFillSound(variant), FluidVariantAttributes.getEmptySound(variant))
                     .build());
 
-            if (fluid.getBucket() != Items.AIR) {
-                DynamicContent.GENERATE_FLUID_BUCKET_RECIPES.add(new Pair<>(type.defaultInstance(), fluid.getBucket()));
-                FluidBehaviours.addItemToFluidLink(fluid.getBucket(), type.defaultInstance());
+            if (fluid.getBucket() != BlockItemIds.AIR.item()) {
+                var bucket = BuiltInRegistries.ITEM.getValueOrThrow(fluid.getBucket());
+                DynamicContent.GENERATE_FLUID_BUCKET_RECIPES.add(new Pair<>(type.defaultInstance(), bucket));
+                FluidBehaviours.addItemToFluidLink(bucket, type.defaultInstance());
             }
 
             if (!block.isAir()) {

@@ -395,7 +395,7 @@ public class MixerBlockEntity extends TallItemMachineBlockEntity implements Flui
     }
 
     public static double getActiveStress(double minimalSpeed, double optimalSpeed, double speedScale) {
-        return Mth.clamp(optimalSpeed * speedScale,
+        return Math.clamp(optimalSpeed * speedScale,
                 minimalSpeed,
                 optimalSpeed
         ) * 0.6;
@@ -464,14 +464,14 @@ public class MixerBlockEntity extends TallItemMachineBlockEntity implements Flui
             this.setSlot(1 + 9, fluidSlot);
             this.setSlot(1 + 9 * 2, fluidSlot);
 
-            this.setSlot(2, new Slot(MixerBlockEntity.this, 0, 0, 0));
-            this.setSlot(3, new Slot(MixerBlockEntity.this, 1, 1, 0));
-            this.setSlot(2 + 9, new Slot(MixerBlockEntity.this, 2, 2, 0));
-            this.setSlot(3 + 9, new Slot(MixerBlockEntity.this, 3, 3, 0));
-            this.setSlot(2 + 18, new Slot(MixerBlockEntity.this, 4, 4, 0));
-            this.setSlot(3 + 18, new Slot(MixerBlockEntity.this, 5, 5, 0));
+            this.setSlot(2, new Slot(MixerBlockEntity.this, 0, 0, 0, Slot.Section.CONTAINER));
+            this.setSlot(3, new Slot(MixerBlockEntity.this, 1, 1, 0, Slot.Section.CONTAINER));
+            this.setSlot(2 + 9, new Slot(MixerBlockEntity.this, 2, 2, 0, Slot.Section.CONTAINER));
+            this.setSlot(3 + 9, new Slot(MixerBlockEntity.this, 3, 3, 0, Slot.Section.CONTAINER));
+            this.setSlot(2 + 18, new Slot(MixerBlockEntity.this, 4, 4, 0, Slot.Section.CONTAINER));
+            this.setSlot(3 + 18, new Slot(MixerBlockEntity.this, 5, 5, 0, Slot.Section.CONTAINER));
             this.setSlot(4 + 9, GuiTextures.PROGRESS_HORIZONTAL_OFFSET_RIGHT.get(progress()));
-            this.setSlot(4 + 9 + 9, GuiTextures.TEMPERATURE_OFFSET_RIGHT.getNamed(Mth.clamp(MixerBlockEntity.this.temperature, -1, 1), CURRENT_HEAT));
+            this.setSlot(4 + 9 + 9, GuiTextures.TEMPERATURE_OFFSET_RIGHT.getNamed(Math.clamp(MixerBlockEntity.this.temperature, -1, 1), CURRENT_HEAT));
             this.setSlot(5 + 9 + 9, GuiElementBuilder.from(GuiTextures.EMPTY.asStack()).setName(CURRENT_HEAT));
             this.setSlot(6, new FurnaceResultSlot(player, MixerBlockEntity.this, 6, 3, 0));
             this.setSlot(6 + 9, new FurnaceResultSlot(player, MixerBlockEntity.this, 7, 3, 0));
@@ -505,7 +505,7 @@ public class MixerBlockEntity extends TallItemMachineBlockEntity implements Flui
             var time = MixerBlockEntity.this.currentRecipe.value().time(
                     new MixingInput(stacks, FluidContainerInput.of(fluidContainer), level));
 
-            return time < MixerBlockEntity.this.speedScale ? 1 : (float) Mth.clamp(MixerBlockEntity.this.process / time, 0, 1);
+            return time < MixerBlockEntity.this.speedScale ? 1 : (float) Math.clamp(MixerBlockEntity.this.process / time, 0, 1);
         }
 
         @Override
@@ -521,7 +521,7 @@ public class MixerBlockEntity extends TallItemMachineBlockEntity implements Flui
             }
 
             this.setSlot(4 + 9, GuiTextures.PROGRESS_HORIZONTAL_OFFSET_RIGHT.get(progress()));
-            this.setSlot(4 + 9 + 9, GuiTextures.TEMPERATURE_OFFSET_RIGHT.getNamed(Mth.clamp(MixerBlockEntity.this.temperature, -1, 1), CURRENT_HEAT));
+            this.setSlot(4 + 9 + 9, GuiTextures.TEMPERATURE_OFFSET_RIGHT.getNamed(Math.clamp(MixerBlockEntity.this.temperature, -1, 1), CURRENT_HEAT));
             super.onTick();
         }
     }

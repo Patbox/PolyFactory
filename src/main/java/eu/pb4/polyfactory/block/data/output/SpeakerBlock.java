@@ -59,7 +59,7 @@ public class SpeakerBlock extends DirectionalCabledDataBlock implements DataRece
     }
 
     private boolean playNote(DataContainer data, SpeakerBlock.Model model, BlockPos selfPos, BlockState selfState, ServerLevel world)  {
-        var soundEvent = BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY);
+        Holder<SoundEvent> soundEvent = null;
         var volume = 1f;
         var pitch = 1f;
         var seed = 0L;
@@ -110,6 +110,10 @@ public class SpeakerBlock extends DirectionalCabledDataBlock implements DataRece
             if (notFound) {
                 return false;
             }
+        }
+
+        if (soundEvent == null) {
+            return true;
         }
 
         model.playSound(soundEvent, Math.min(volume, 1.5f), pitch, seed);

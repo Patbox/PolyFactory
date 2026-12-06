@@ -8,6 +8,7 @@ import eu.pb4.polyfactory.models.FactoryModels;
 import eu.pb4.polyfactory.util.FactoryUtil;
 import eu.pb4.polyfactory.util.ModelRenderType;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -298,6 +299,12 @@ public record FluidType<T>(int density, float heat, Codec<T> dataCodec, T defaul
 
         public Builder<T> shootingBehavior(FluidShootingBehavior<T> behavior) {
             this.shootingBehavior = behavior;
+            return this;
+        }
+
+        public Builder<T> soundEvents(Holder<SoundEvent> insert, Holder<SoundEvent> extract) {
+            this.insertSoundEvent = insert.value();
+            this.extractSoundEvent = extract.value();
             return this;
         }
 

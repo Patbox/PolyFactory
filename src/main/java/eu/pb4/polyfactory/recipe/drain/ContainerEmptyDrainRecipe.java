@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import eu.pb4.polyfactory.fluid.FluidStack;
 import eu.pb4.polyfactory.item.FactoryDataComponents;
 import eu.pb4.polyfactory.item.component.FluidComponent;
+import eu.pb4.polyfactory.other.FactorySoundEvents;
 import eu.pb4.polyfactory.recipe.FactoryRecipeSerializers;
 import eu.pb4.polyfactory.recipe.input.DrainInput;
 import eu.pb4.polyfactory.recipe.spout.SpoutRecipe;
@@ -85,7 +86,7 @@ public record ContainerEmptyDrainRecipe(Ingredient ingredient) implements DrainR
             return BuiltInRegistries.SOUND_EVENT.wrapAsHolder(fluid.extractSoundEvent());
         }
 
-        return BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY);
+        return BuiltInRegistries.SOUND_EVENT.wrapAsHolder(FactorySoundEvents.EMPTY);
     }
 
     @Override

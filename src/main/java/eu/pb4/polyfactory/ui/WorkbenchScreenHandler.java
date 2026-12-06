@@ -59,24 +59,18 @@ public class WorkbenchScreenHandler extends RecipeBookMenu {
         for (int i = 0; i < 3; ++i) {
             for (int j = 0; j < 3; ++j) {
                 var index = j + i * 3;
-                this.addSlot(new Slot(this.recipeInput, index, 30 + j * 18, 17 + i * 18) {
-                    @Override
-                    public void setChanged() {
-                        super.setChanged();
-                        input.markSlotDirty(index);
-                    }
-                });
+                this.addSlot(new Slot(this.recipeInput, index, 30 + j * 18, 17 + i * 18, Slot.Section.CONTAINER));
             }
         }
 
         for (int i = 0; i < 3; ++i) {
             for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.CONTAINER));
             }
         }
 
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.CONTAINER));
         }
     }
 

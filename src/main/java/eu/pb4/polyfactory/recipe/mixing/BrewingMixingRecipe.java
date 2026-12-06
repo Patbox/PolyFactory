@@ -66,7 +66,7 @@ public record BrewingMixingRecipe(String group,
     }
 
     public void applyRecipeUse(MixerBlockEntity inventory, Level world) {
-        var amount = Mth.clamp(inventory.getFluidContainer().get(this.from), this.minimumResult, this.maxResult);
+        var amount = Math.clamp(inventory.getFluidContainer().get(this.from), this.minimumResult, this.maxResult);
         inventory.getFluidContainer().extract(this.from, amount, false);
         inventory.getFluidContainer().insert(this.to, amount, false);
         for (var i = MixerBlockEntity.INPUT_FIRST; i < MixerBlockEntity.OUTPUT_FIRST; i++) {

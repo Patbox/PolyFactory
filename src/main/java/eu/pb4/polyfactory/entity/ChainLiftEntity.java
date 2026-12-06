@@ -301,7 +301,7 @@ public class ChainLiftEntity extends VehicleEntity implements PolymerEntity, Con
 
         if (bounced) {
             if (this.ticksSinceBounceEffect++ % 15 == 0) {
-                this.playSound(SoundEvents.CHAIN_BREAK, 0.5f, 0.8f);
+                this.playSound(SoundEvents.CHAIN.breakSound().orElseThrow(), 0.5f, 0.8f);
                 world.sendParticles(ParticleTypes.SMOKE, pos.x, pos.y + 0.3, pos.z, 5, 0.3, 0.3, 0.3 ,0);
             } else if (this.ticksSinceBounceEffect % 5 == 0) {
                 this.bounceAnimationTimes = 8;

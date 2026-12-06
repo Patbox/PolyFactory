@@ -9,7 +9,7 @@ import net.minecraft.world.item.Items;
 public class FuelSlot extends Slot {
 
     public FuelSlot(Container inventory, int index) {
-        super(inventory, index, index, 0);
+        super(inventory, index, index, 0, Section.CONTAINER);
     }
 
     public boolean mayPlace(ItemStack stack) {

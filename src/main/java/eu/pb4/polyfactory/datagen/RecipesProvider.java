@@ -38,6 +38,7 @@ import eu.pb4.polyfactory.recipe.spout.RepairSpoutRecipe;
 import eu.pb4.polyfactory.recipe.spout.SimpleSpoutRecipe;
 import eu.pb4.polyfactory.recipe.trommel.SimpleTrommelRecipe;
 import eu.pb4.polyfactory.util.DyeColorExtra;
+import eu.pb4.polyfactory.util.WoodTypeValues;
 import eu.pb4.polyfactory.util.WoodUtil;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -1228,7 +1229,7 @@ class RecipesProvider extends FabricRecipeProvider {
                 );
 
 
-                for (var wood : WoodType.values().toList()) {
+                for (var wood : WoodTypeValues.VALUES) {
                     var leaves = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(wood.name() + "_leaves"));
                     if (leaves == Items.AIR) {
                         continue;
@@ -1732,7 +1733,7 @@ class RecipesProvider extends FabricRecipeProvider {
                 fluidBase(output, Items.LAVA_BUCKET, Items.BUCKET, FactoryFluids.LAVA.ofBucket(), SoundEvents.BUCKET_FILL_LAVA, SoundEvents.BUCKET_EMPTY_LAVA);
                 fluidBase(output, Items.WATER_BUCKET, Items.BUCKET, FactoryFluids.WATER.ofBucket(), SoundEvents.BUCKET_FILL, SoundEvents.BUCKET_EMPTY);
                 fluidBase(output, Items.MILK_BUCKET, Items.BUCKET, FactoryFluids.MILK.ofBucket(), SoundEvents.BUCKET_FILL, SoundEvents.BUCKET_EMPTY);
-                fluidBase(output, Items.POWDER_SNOW_BUCKET, Items.BUCKET, FactoryFluids.SNOW.ofBucket(), SoundEvents.BUCKET_FILL_POWDER_SNOW, SoundEvents.BUCKET_EMPTY_POWDER_SNOW);
+                fluidBase(output, Items.POWDER_SNOW_BUCKET, Items.BUCKET, FactoryFluids.SNOW.ofBucket(), SoundEvents.BUCKET_FILL_POWDER_SNOW, SoundEvents.BUCKET_EMPTY_POWDER_SNOW.value());
                 fluidBase(output, FactoryItems.HONEY_BUCKET, Items.BUCKET, FactoryFluids.HONEY.ofBucket(), FactorySoundEvents.ITEM_BUCKET_FILL_HONEY, FactorySoundEvents.ITEM_BUCKET_EMPTY_HONEY);
                 fluidBase(output, Items.HONEY_BOTTLE, Items.GLASS_BOTTLE, FactoryFluids.HONEY.of(FluidConstants.BLOCK / 4), SoundEvents.BOTTLE_FILL, SoundEvents.BOTTLE_EMPTY);
                 fluidBase(output, FactoryItems.SLIME_BUCKET, Items.BUCKET, FactoryFluids.SLIME.ofBucket(), FactorySoundEvents.ITEM_BUCKET_FILL_SLIME, FactorySoundEvents.ITEM_BUCKET_EMPTY_SLIME);
@@ -1751,29 +1752,29 @@ class RecipesProvider extends FabricRecipeProvider {
                 output.accept(recipeKey("spout/container_fill"), new ContainerFillSpoutRecipe(Ingredient.of(lookupTag(FactoryItemTags.DYNAMIC_FLUID_INTERACTION))), null);
 
                 output.accept(recipeKey("spout/experience_repair"), new RepairSpoutRecipe(), null);
-                output.accept(recipeKey("spout/sticky_piston"), SimpleSpoutRecipe.toItem(Items.PISTON, FactoryFluids.SLIME.of(FluidConstants.BLOCK / 10), Items.STICKY_PISTON, SoundEvents.SLIME_BLOCK_PLACE), null);
-                output.accept(recipeKey("spout/sticky_conveyor"), SimpleSpoutRecipe.toItem(FactoryItems.CONVEYOR, FactoryFluids.SLIME.of(FluidConstants.BLOCK / 10), FactoryItems.STICKY_CONVEYOR, SoundEvents.SLIME_BLOCK_PLACE), null);
-                output.accept(recipeKey("spout/sticky_dynamite"), SimpleSpoutRecipe.toItem(FactoryItems.DYNAMITE, FactoryFluids.SLIME.of(FluidConstants.BLOCK / 10), FactoryItems.STICKY_DYNAMITE, SoundEvents.SLIME_BLOCK_PLACE), null);
-                output.accept(recipeKey("spout/brittle_glass_bottle"), SimpleSpoutRecipe.toItem(Items.GLASS_BOTTLE, FactoryFluids.LAVA.of(FluidConstants.NUGGET), FactoryItems.BRITTLE_GLASS_BOTTLE, SoundEvents.GLASS_HIT), null);
-                output.accept(recipeKey("spout/brittle_potion"), SimpleSpoutRecipe.toItemCopy(Items.POTION, FactoryFluids.LAVA.of(FluidConstants.NUGGET), FactoryItems.BRITTLE_POTION, SoundEvents.GLASS_HIT), null);
+                output.accept(recipeKey("spout/sticky_piston"), SimpleSpoutRecipe.toItem(Items.PISTON, FactoryFluids.SLIME.of(FluidConstants.BLOCK / 10), Items.STICKY_PISTON, SoundEvents.SLIME_BLOCK.placeSound().orElseThrow().value()), null);
+                output.accept(recipeKey("spout/sticky_conveyor"), SimpleSpoutRecipe.toItem(FactoryItems.CONVEYOR, FactoryFluids.SLIME.of(FluidConstants.BLOCK / 10), FactoryItems.STICKY_CONVEYOR, SoundEvents.SLIME_BLOCK.placeSound().orElseThrow().value()), null);
+                output.accept(recipeKey("spout/sticky_dynamite"), SimpleSpoutRecipe.toItem(FactoryItems.DYNAMITE, FactoryFluids.SLIME.of(FluidConstants.BLOCK / 10), FactoryItems.STICKY_DYNAMITE, SoundEvents.SLIME_BLOCK.placeSound().orElseThrow().value()), null);
+                output.accept(recipeKey("spout/brittle_glass_bottle"), SimpleSpoutRecipe.toItem(Items.GLASS_BOTTLE, FactoryFluids.LAVA.of(FluidConstants.NUGGET), FactoryItems.BRITTLE_GLASS_BOTTLE, SoundEvents.GLASS.hitSound().orElseThrow().value()), null);
+                output.accept(recipeKey("spout/brittle_potion"), SimpleSpoutRecipe.toItemCopy(Items.POTION, FactoryFluids.LAVA.of(FluidConstants.NUGGET), FactoryItems.BRITTLE_POTION, SoundEvents.GLASS.hitSound().orElseThrow().value()), null);
                 output.accept(recipeKey("spout/slimeball"), SimpleSpoutRecipe.template(Items.BOWL,
-                        FactoryFluids.SLIME.of(FluidConstants.INGOT), Items.SLIME_BALL, SoundEvents.SLIME_BLOCK_PLACE), null);
+                        FactoryFluids.SLIME.of(FluidConstants.INGOT), Items.SLIME_BALL, SoundEvents.SLIME_BLOCK.placeSound().orElseThrow().value()), null);
                 output.accept(recipeKey("spout/snowball"), SimpleSpoutRecipe.template(Items.BOWL,
-                        FactoryFluids.SNOW.of(FluidConstants.BLOCK / 4), Items.SNOWBALL, SoundEvents.SNOW_PLACE), null);
+                        FactoryFluids.SNOW.of(FluidConstants.BLOCK / 4), Items.SNOWBALL, SoundEvents.SNOW.placeSound().orElseThrow().value()), null);
 
 
-                spoutAndCasting("honeyed_apple", Items.APPLE, FactoryFluids.HONEY.of(FluidConstants.BLOCK / 4), FactoryItems.HONEYED_APPLE, SoundEvents.HONEY_BLOCK_PLACE, 0, 0);
+                spoutAndCasting("honeyed_apple", Items.APPLE, FactoryFluids.HONEY.of(FluidConstants.BLOCK / 4), FactoryItems.HONEYED_APPLE, SoundEvents.HONEY_BLOCK.placeSound().orElseThrow().value(), 0, 0);
                 spoutAndCasting("golden_apple", Items.APPLE, FactoryFluids.GOLD.of(FluidConstants.INGOT * 7), Items.GOLDEN_APPLE, FactorySoundEvents.BLOCK_SPOUT_METAL_COOLED.value(), 20, 50);
                 spoutAndCasting("golden_carrot", Items.CARROT, FactoryFluids.GOLD.of(FluidConstants.NUGGET * 7), Items.GOLDEN_CARROT, FactorySoundEvents.BLOCK_SPOUT_METAL_COOLED.value(), 20, 50);
                 spoutAndCasting("golden_tiny_potato", FactoryItems.TINY_POTATO_SPRING, FactoryFluids.GOLD.of(FluidConstants.INGOT * 3), FactoryItems.GOLDEN_TINY_POTATO_SPRING, FactorySoundEvents.BLOCK_SPOUT_METAL_COOLED.value(), 20, 50);
 
 
                 output.accept(recipeKey("casting/cauldron/honey_block"),
-                        SimpleCauldronCastingRecipe.toItem(FactoryFluids.HONEY.of(FluidConstants.BLOCK), Items.HONEY_BLOCK, SoundEvents.HONEY_BLOCK_PLACE, 0), null);
+                        SimpleCauldronCastingRecipe.toItem(FactoryFluids.HONEY.of(FluidConstants.BLOCK), Items.HONEY_BLOCK, SoundEvents.HONEY_BLOCK.placeSound().orElseThrow().value(), 0), null);
                 output.accept(recipeKey("casting/cauldron/slime_block"),
-                        SimpleCauldronCastingRecipe.toItem(FactoryFluids.SLIME.of(FluidConstants.BLOCK), Items.SLIME_BLOCK, SoundEvents.SLIME_BLOCK_PLACE, 0), null);
+                        SimpleCauldronCastingRecipe.toItem(FactoryFluids.SLIME.of(FluidConstants.BLOCK), Items.SLIME_BLOCK, SoundEvents.SLIME_BLOCK.placeSound().orElseThrow().value(), 0), null);
                 output.accept(recipeKey("casting/cauldron/snow_block"),
-                        SimpleCauldronCastingRecipe.toItem(FactoryFluids.SNOW.of(FluidConstants.BLOCK), Items.SNOW_BLOCK, SoundEvents.SNOW_PLACE, 0), null);
+                        SimpleCauldronCastingRecipe.toItem(FactoryFluids.SNOW.of(FluidConstants.BLOCK), Items.SNOW_BLOCK, SoundEvents.SNOW.placeSound().orElseThrow().value(), 0), null);
 
                 destructiveItemCreatingFluidInteraction(output, "honey_lava", 1, List.of(FactoryFluids.HONEY.of(8000), FactoryFluids.LAVA.of(4000)),
                         OutputStack.of(FactoryItems.CRISPY_HONEY, 0.15f, 1), ParticleTypes.LARGE_SMOKE, FactorySoundEvents.BLOCK_SPOUT_METAL_COOLED.value());

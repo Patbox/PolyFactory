@@ -154,7 +154,7 @@ public class WindmillBlockEntity extends BlockEntity {
             this.windChargeBonusTimer--;
         }
 
-        modifier.provide(speed, Mth.clamp(speed * 0.15 * sails * 1.2, 0.5, 18), false);
+        modifier.provide(speed, Math.clamp(speed * 0.15 * sails * 1.2, 0.5, 18), false);
     }
 
     @Override

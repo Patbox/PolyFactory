@@ -190,7 +190,7 @@ public class MinerBlockEntity extends LockableBlockEntity implements SingleStack
     }
 
     public float getAttackCooldownProgress() {
-        return Mth.clamp(((float) this.lastAttackedTicks + 0.5f) / this.attackCooldownPerTick, 0.0F, 1.0F);
+        return Math.clamp(((float) this.lastAttackedTicks + 0.5f) / this.attackCooldownPerTick, 0.0F, 1.0F);
     }
 
 

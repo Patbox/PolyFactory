@@ -57,7 +57,7 @@ public class SidedMultiFluidViewModel {
     }
 
     private static int textureId(float amount) {
-        return Mth.clamp(Math.round(amount * 15), 0, 15);
+        return Math.clamp(Math.round(amount * 15), 0, 15);
     }
 
     private void setLayer(FluidInstance<?> instance, float amount) {

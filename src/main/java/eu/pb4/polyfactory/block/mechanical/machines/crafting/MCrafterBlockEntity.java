@@ -363,7 +363,7 @@ public class MCrafterBlockEntity extends LockableBlockEntity implements MachineI
             if (this.lockedSlots.get(slot)) {
                 this.setSlot(uiIndex, GuiTextures.LOCKED_SLOT.get().hideTooltip());
             } else {
-                this.setSlot(uiIndex, new Slot(MCrafterBlockEntity.this, x + y * 3, x, y));
+                this.setSlot(uiIndex, new Slot(MCrafterBlockEntity.this, x + y * 3, x, y, Slot.Section.CONTAINER));
             }
         }
 
@@ -391,7 +391,7 @@ public class MCrafterBlockEntity extends LockableBlockEntity implements MachineI
 
         private float progress() {
             return MCrafterBlockEntity.this.currentRecipe != null
-                    ? (float) Mth.clamp(MCrafterBlockEntity.this.process / 8, 0, 1)
+                    ? (float) Math.clamp(MCrafterBlockEntity.this.process / 8, 0, 1)
                     : 0;
         }
 

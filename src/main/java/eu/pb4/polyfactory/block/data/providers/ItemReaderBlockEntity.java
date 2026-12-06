@@ -218,7 +218,7 @@ public class ItemReaderBlockEntity extends ChanneledDataBlockEntity implements S
         public Gui(ServerPlayer player) {
             super(MenuType.HOPPER, player, false);
             this.setTitle(GuiTextures.CENTER_SLOT_GENERIC.apply(ItemReaderBlockEntity.this.getName()));
-            this.setSlot(2, new Slot(ItemReaderBlockEntity.this, 0, 0, 0));
+            this.setSlot(2, new Slot(ItemReaderBlockEntity.this, 0, 0, 0, Slot.Section.CONTAINER));
             this.open();
         }
 

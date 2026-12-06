@@ -278,7 +278,6 @@ public class FactoryItems {
     );
 
     public static Item.Properties drillHeadProperties(String materialName, ToolMaterial material, float durabilityMultiplier) {
-        HolderGetter<Block> registrationLookup = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
         return new Item.Properties()
                 .component(FactoryDataComponents.MATERIAL_NAME, Component.translatable("material.polyfactory." + materialName))
                 .durability((int) (material.durability() * durabilityMultiplier)).repairable(material.repairItems()).enchantable((int) (material.enchantmentValue() * 0.6f))
@@ -287,9 +286,9 @@ public class FactoryItems {
                         .withModifierAdded(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(id("range_limit"), -1,
                                 AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND))
                 .component(DataComponents.WEAPON, new Weapon(2, 0))
-                .component(FactoryDataComponents.DRILL_HEAD_TOOL, new Tool(List.of(Tool.Rule.deniesDrops(
-                                registrationLookup.getOrThrow(material.incorrectBlocksForDrops())),
-                        Tool.Rule.minesAndDrops(registrationLookup.getOrThrow(FactoryBlockTags.MINEABLE_WITH_DRILL),
+                .delayedComponent(FactoryDataComponents.DRILL_HEAD_TOOL, context -> new Tool(List.of(Tool.Rule.deniesDrops(
+                                context.getOrThrow(material.incorrectBlocksForDrops())),
+                        Tool.Rule.minesAndDrops(context.getOrThrow(FactoryBlockTags.MINEABLE_WITH_DRILL),
                                 material.speed() * 1.5f)), 1.1F, 1, true))
                 .component(FactoryDataComponents.MINING_MODES, List.of(MiningMode.SINGLE, MiningMode.AREA_2X2X1, MiningMode.AREA_3X3X1, MiningMode.VEINMINER_9X))
                 ;

@@ -196,7 +196,8 @@ public class SawmillBlockEntity extends LockableBlockEntity implements SimpleMov
                 TriggerCriterion.trigger(player, FactoryTriggers.SAWMILL_CRAFTS);
             }
 
-            var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSoundType().getBreakSound() : SoundEvents.STONE_BREAK;
+            var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSounds(level).breakSound().orElse(SoundEvents.WOOD.breakSound().orElseThrow())
+                    : SoundEvents.WOOD.breakSound().orElseThrow();
             level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.6f, 0.8f);
             self.process = 0;
             self.updatePosition(0);
@@ -217,7 +218,7 @@ public class SawmillBlockEntity extends LockableBlockEntity implements SimpleMov
             self.speedScale = speed;
             if (speed > 0) {
                 self.model.setActive(self.canDamage = true);
-                if (level.getGameTime() % Mth.clamp(Math.round(1 / speed), 2, 5) == 0) {
+                if (level.getGameTime() % Math.clamp(Math.round(1 / speed), 2, 5) == 0) {
                     var container = self.containers[0].getPos(Vec3.ZERO);
 
                     serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(stack)),
@@ -225,7 +226,8 @@ public class SawmillBlockEntity extends LockableBlockEntity implements SimpleMov
                             (Math.random() - 0.5) * 0.2, 0.02, (Math.random() - 0.5) * 0.2, 2);
                 }
                 if (level.getGameTime() % 4 == 0) {
-                    var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSoundType().getHitSound() : SoundEvents.WOOD_HIT;
+                    var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSounds(level).hitSound().orElse(SoundEvents.WOOD.hitSound().orElseThrow())
+                            : SoundEvents.WOOD.hitSound().orElseThrow();
                     level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.4f, 0.8f);
                 }
 
@@ -258,7 +260,7 @@ public class SawmillBlockEntity extends LockableBlockEntity implements SimpleMov
     }
 
     public static double getActiveStress(double minimalSpeed, double optimalSpeed, double speedScale) {
-        return Mth.clamp(optimalSpeed * speedScale,
+        return Math.clamp(optimalSpeed * speedScale,
                 minimalSpeed,
                 optimalSpeed
         ) * 0.7;
@@ -331,7 +333,7 @@ public class SawmillBlockEntity extends LockableBlockEntity implements SimpleMov
             this.setTitle(GuiTextures.GRINDER.apply(SawmillBlockEntity.this.getName()));
             this.setSlot(9, PolydexCompat.getButton(FactoryRecipeTypes.SAWMILL));
 
-            this.setSlot(4, new Slot(SawmillBlockEntity.this, 0, 0, 0));
+            this.setSlot(4, new Slot(SawmillBlockEntity.this, 0, 0, 0, Slot.Section.CONTAINER));
             this.setSlot(13, GuiTextures.PROGRESS_VERTICAL.get(progress()));
             this.setSlot(20, new FurnaceResultSlot(player, SawmillBlockEntity.this, 1, 1, 0));
             this.setSlot(21, new FurnaceResultSlot(player, SawmillBlockEntity.this, 2, 2, 0));
@@ -352,7 +354,7 @@ public class SawmillBlockEntity extends LockableBlockEntity implements SimpleMov
 
         private float progress() {
             return SawmillBlockEntity.this.currentRecipe != null
-                    ? (float) Mth.clamp(SawmillBlockEntity.this.process / SawmillBlockEntity.this.currentRecipe.value().time(
+                    ? (float) Math.clamp(SawmillBlockEntity.this.process / SawmillBlockEntity.this.currentRecipe.value().time(
                             new SawmillInput(SawmillBlockEntity.this.getItem(0), SawmillBlockEntity.this.getBlockState().getValue(SawmillBlock.BLADE_ANGLE))), 0, 1)
                     : 0;
         }

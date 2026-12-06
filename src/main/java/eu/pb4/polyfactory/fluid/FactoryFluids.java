@@ -107,7 +107,7 @@ public class FactoryFluids {
                     }, 1,
                             (world, c, f, test) -> test
                                     ? FluidBehaviours.EXPERIENCE_ORB_TO_FLUID
-                                    : Mth.clamp(c.get(f) / FluidBehaviours.EXPERIENCE_ORB_TO_FLUID, 1, 3) * FluidBehaviours.EXPERIENCE_ORB_TO_FLUID,
+                                    : Math.clamp(c.get(f) / FluidBehaviours.EXPERIENCE_ORB_TO_FLUID, 1, 3) * FluidBehaviours.EXPERIENCE_ORB_TO_FLUID,
                              2, 0.5f, 0.1f, 0.3f, FactorySoundEvents.FLUID_SHOOT_EXPERIENCE))
                     .build());
     public static final FluidType<PotionContents> POTION = register(FactoryFluidIds.POTION,
@@ -128,21 +128,20 @@ public class FactoryFluids {
     public static final FluidType<Unit> HONEY = register(FactoryFluidIds.HONEY,
             FluidType.of().density(500).transparent().flowSpeedMultiplier(0.6).maxFlow(FluidConstants.BOTTLE * 2 / 3).transparent()
                     .shootingBehavior(ShootProjectileEntity.ofSplash(FactoryEntities.HONEY_SPLASH, 3, FluidConstants.BOTTLE / 80, FactorySoundEvents.FLUID_SHOOT_HONEY))
-                    .soundEvents(SoundEvents.HONEY_BLOCK_PLACE, SoundEvents.HONEY_BLOCK_BREAK)
-
+                    .soundEvents(SoundEvents.HONEY_BLOCK.placeSound().orElseThrow(), SoundEvents.HONEY_BLOCK.breakSound().orElseThrow())
                     .build());
 
     public static final FluidType<Unit> SLIME = register(FactoryFluidIds.SLIME,
             FluidType.of().density(600).transparent().flowSpeedMultiplier(0.6).maxFlow(FluidConstants.BOTTLE * 2 / 3).transparent()
                     .shootingBehavior(ShootProjectileEntity.ofSplash(FactoryEntities.SLIME_SPLASH, 3, FluidConstants.BOTTLE / 80, FactorySoundEvents.FLUID_SHOOT_SLIME))
-                    .soundEvents(SoundEvents.SLIME_BLOCK_PLACE, SoundEvents.SLIME_BLOCK_BREAK)
+                    .soundEvents(SoundEvents.SLIME_BLOCK.placeSound().orElseThrow(), SoundEvents.SLIME_BLOCK.breakSound().orElseThrow())
                     .build());
 
     public static final FluidType<Unit> SNOW = register(FactoryFluidIds.SNOW,
             FluidType.of().density(90).flowSpeedMultiplier(0.98).maxFlow(FluidConstants.BOTTLE * 4 / 5).heat(BlockHeat.SNOW)
                     .shootingBehavior(ShootProjectileEntity.ofEntity(EntityTypes.SNOWBALL, 1, FluidConstants.BLOCK / 4 / 20 / 2,
                             1.7f, 0.5f, 0, 0.1f, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SNOWBALL_THROW)))
-                    .soundEvents(SoundEvents.BUCKET_EMPTY_POWDER_SNOW, SoundEvents.BUCKET_FILL_POWDER_SNOW)
+                    .soundEvents(SoundEvents.BUCKET_EMPTY_POWDER_SNOW.value(), SoundEvents.BUCKET_FILL_POWDER_SNOW)
                     .texture(Identifier.withDefaultNamespace("block/powder_snow")).build());
 
     public static final FluidType<Unit> PLANT_OIL = register(FactoryFluidIds.PLANT_OIL,

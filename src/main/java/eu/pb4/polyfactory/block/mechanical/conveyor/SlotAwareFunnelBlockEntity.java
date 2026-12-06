@@ -159,7 +159,7 @@ public class SlotAwareFunnelBlockEntity extends LockableBlockEntity implements B
             var pseudoInv = be.asInventory();
             this.setTitle(GuiTextures.SLOT_AWARE_FUNNEL.apply(be.getBlockState().getBlock().getName()));
             for (int i = 0; i < 9; i++) {
-                this.setSlot(i, new Slot(pseudoInv, i, 0, 0));
+                this.setSlot(i, new Slot(pseudoInv, i, 0, 0, Slot.Section.CONTAINER));
                 final int index = i;
                 this.setSlot(9 + i, GuiUtils.createDynamicButton(() -> getSlotButtonIcon(be.slotTargets[index]),
                         (i1, clickType, slotActionType, slotGuiInterface) -> {
@@ -253,7 +253,7 @@ public class SlotAwareFunnelBlockEntity extends LockableBlockEntity implements B
             }
             var itemStack = GuiTextures.EMPTY.asStack();
             itemStack.set(DataComponents.CUSTOM_NAME, Component.literal(input));
-            itemStack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, ReferenceSortedSets.emptySet()));
+            itemStack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, true, ReferenceSortedSets.emptySet()));
             this.setSlot(0, itemStack, Objects.requireNonNull(this.getGuiElement(0)).getGuiCallback());
         }
 

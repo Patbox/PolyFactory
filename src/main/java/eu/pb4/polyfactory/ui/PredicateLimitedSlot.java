@@ -9,7 +9,7 @@ public class PredicateLimitedSlot extends Slot {
     private final Predicate<ItemStack> predicate;
 
     public PredicateLimitedSlot(Container inventory, int index, Predicate<ItemStack> predicate) {
-        super(inventory, index, index, 0);
+        super(inventory, index, index, 0, Section.CONTAINER);
         this.predicate = predicate;
     }
 

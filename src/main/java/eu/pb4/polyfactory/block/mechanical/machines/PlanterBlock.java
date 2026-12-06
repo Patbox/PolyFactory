@@ -78,7 +78,7 @@ public class PlanterBlock extends RotationalNetworkBlock implements FactoryBlock
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
     @Override
     protected BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess tickView, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
@@ -223,7 +223,7 @@ public class PlanterBlock extends RotationalNetworkBlock implements FactoryBlock
             var offset = target.subtract(selfPos);
             var angle = Math.atan2(-offset.getX(), -offset.getZ());
 
-            var pos = new Vector3f(Mth.clamp(offset.getX(), -1, 1), 0, Mth.clamp(offset.getZ(), -1, 1)).mul(3.016f / 16);
+            var pos = new Vector3f(Math.clamp(offset.getX(), -1, 1), 0, Math.clamp(offset.getZ(), -1, 1)).mul(3.016f / 16);
 
             this.output1.setTranslation(pos);
             this.output2.setTranslation(new Vector3f(pos).add(0, 1 / 32f,0));

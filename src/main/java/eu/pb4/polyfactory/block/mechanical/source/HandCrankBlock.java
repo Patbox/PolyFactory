@@ -74,7 +74,7 @@ public class HandCrankBlock extends RotationalNetworkBlock implements FactoryBlo
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
     @Override
     protected BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess tickView, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
@@ -102,8 +102,8 @@ public class HandCrankBlock extends RotationalNetworkBlock implements FactoryBlo
     @Override
     public void updateRotationalData(RotationData.State modifier, BlockState state, ServerLevel world, BlockPos pos) {
         if (world.getBlockEntity(pos) instanceof HandCrankBlockEntity be) {
-            var speed = Mth.lerp(Mth.clamp(((world.getServer().getTickCount() - be.lastTick) / 2d - 5) / 5d, 0, 1), RotationConstants.HAND_CRANK_SPEED, 0);
-            var stress = Mth.lerp(Mth.clamp(((world.getServer().getTickCount() - be.lastTick) / 2d - 5) / 5d, 0, 1), RotationConstants.HAND_CRANK_STRESS, 0);
+            var speed = Mth.lerp(Math.clamp(((world.getServer().getTickCount() - be.lastTick) / 2d - 5) / 5d, 0, 1), RotationConstants.HAND_CRANK_SPEED, 0);
+            var stress = Mth.lerp(Math.clamp(((world.getServer().getTickCount() - be.lastTick) / 2d - 5) / 5d, 0, 1), RotationConstants.HAND_CRANK_STRESS, 0);
 
             if (speed > 0) {
                 modifier.provide(state.getValue(WATERLOGGED) ? speed / 2 : speed, stress, be.negative);

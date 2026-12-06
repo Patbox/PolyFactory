@@ -48,7 +48,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FluidState;
@@ -81,7 +80,7 @@ public class MoldMakingTableBlock extends Block implements FactoryBlock, Barrier
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
@@ -150,8 +149,8 @@ public class MoldMakingTableBlock extends Block implements FactoryBlock, Barrier
             super(MenuType.STONECUTTER, player, false);
             this.setTitle(getName());
             this.items = FactoryUtil.collect(player.registryAccess().lookupOrThrow(Registries.ITEM).getTagOrEmpty(FactoryItemTags.SHAPEABLE_CLAY_MOLDS));
-            this.setSlot(0, this.inputSlot = new Slot(input, 0, 0, 0));
-            this.setSlot(1, this.resultSlot = new Slot(result, 0, 0, 0) {
+            this.setSlot(0, this.inputSlot = new Slot(input, 0, 0, 0, Slot.Section.CONTAINER));
+            this.setSlot(1, this.resultSlot = new Slot(result, 0, 0, 0, Slot.Section.CONTAINER) {
                 private long lastSoundTime;
 
                 public boolean mayPlace(ItemStack stack) {
@@ -172,7 +171,7 @@ public class MoldMakingTableBlock extends Block implements FactoryBlock, Barrier
                     }
                     long l = level.getGameTime();
                     if (lastSoundTime != l) {
-                        level.playSound(null, pos, SoundType.GRAVEL.getBreakSound(), SoundSource.BLOCKS, 0.8F, 1.3F);
+                        level.playSound(null, pos, SoundEvents.GRAVEL.breakSound().orElseThrow(), SoundSource.BLOCKS, 0.8F, 1.3F);
                         lastSoundTime = l;
                     }
                     super.onTake(player, stack);

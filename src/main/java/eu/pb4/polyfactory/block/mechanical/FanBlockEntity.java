@@ -81,7 +81,7 @@ public class FanBlockEntity extends BlockEntity {
                     pSpeed = speed * 0.2f;
                 }
 
-                if (effect != null && (world.getGameTime() + pos.getX() * 3L + pos.getY() * 7L + pos.getZ() * 5L) % Mth.clamp(Math.round(2 / speed), 4, 8) == 0) {
+                if (effect != null && (world.getGameTime() + pos.getX() * 3L + pos.getY() * 7L + pos.getZ() * 5L) % Math.clamp(Math.round(2 / speed), 4, 8) == 0) {
                     var a = Vec3.atCenterOf(mut).relative(dir, -0.5f);
                     ((ServerLevel) world).sendParticles(effect, a.x + world.getRandom().nextFloat() - 0.5, a.y + world.getRandom().nextFloat() - 0.5, a.z + world.getRandom().nextFloat() - 0.5, 0, dir.getStepX(), dir.getStepY(), dir.getStepZ(), reverse ? -pSpeed : pSpeed);
                 }
@@ -108,7 +108,7 @@ public class FanBlockEntity extends BlockEntity {
 
         var box = new AABB(Math.min(pos.getX(), mut.getX()), Math.min(pos.getY(), mut.getY()), Math.min(pos.getZ(), mut.getZ()), Math.max(pos.getX(), mut.getX()) + 1, Math.max(pos.getY(), mut.getY()) + 1, Math.max(pos.getZ(), mut.getZ()) + 1);
 
-        if ((world.getGameTime() + pos.getX() * 3L + pos.getY() * 7L + pos.getZ() * 5L) % Mth.clamp(Math.round(2 / speed), 8, 16) == 0) {
+        if ((world.getGameTime() + pos.getX() * 3L + pos.getY() * 7L + pos.getZ() * 5L) % Math.clamp(Math.round(2 / speed), 8, 16) == 0) {
             var a = center.relative(dir, 1f);
             if (reverse) {
                 a = a.relative(dir, length);

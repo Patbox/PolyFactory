@@ -402,8 +402,8 @@ public class PressBlockEntity extends TallItemMachineBlockEntity implements Outp
             super(MenuType.GENERIC_9x3, player, false);
             this.setTitle(GuiTextures.PRESS.apply(PressBlockEntity.this.getName()));
             this.setSlot(9, PolydexCompat.getButton(FactoryRecipeTypes.PRESS));
-            this.setSlot(3, new Slot(PressBlockEntity.this, INPUT_SLOT, 0, 0));
-            this.setSlot(5, new Slot(PressBlockEntity.this, INPUT_2_SLOT, 0, 0));
+            this.setSlot(3, new Slot(PressBlockEntity.this, INPUT_SLOT, 0, 0, Slot.Section.CONTAINER));
+            this.setSlot(5, new Slot(PressBlockEntity.this, INPUT_2_SLOT, 0, 0, Slot.Section.CONTAINER));
             this.setSlot(13, GuiTextures.PROGRESS_VERTICAL.get(progress()));
             this.setSlot(22, new FurnaceResultSlot(player, PressBlockEntity.this, OUTPUT_SLOT, 1, 0));
 
@@ -411,7 +411,7 @@ public class PressBlockEntity extends TallItemMachineBlockEntity implements Outp
         }
 
         private float progress() {
-            return (float) Mth.clamp(PressBlockEntity.this.process, 0, 1);
+            return (float) Math.clamp(PressBlockEntity.this.process, 0, 1);
         }
 
         @Override

@@ -212,7 +212,7 @@ public class ItemPackerBlockEntity extends LockableBlockEntity implements BlockE
             progress = this.getFilledAmount() / Math.max(this.getFillCapacity(), 1f);
         }
 
-        return Mth.lerpDiscrete(Mth.clamp(progress, 0, 1), 0, 15);
+        return Mth.lerpDiscrete(Math.clamp(progress, 0, 1), 0, 15);
     }
 
     private class Gui extends SimpleGui {

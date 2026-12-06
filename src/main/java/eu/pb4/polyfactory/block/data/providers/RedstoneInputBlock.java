@@ -55,7 +55,7 @@ public class RedstoneInputBlock extends DirectionalCabledDataProviderBlock imple
     }
 
     private int clamp(int receivedRedstonePower) {
-        return Mth.clamp(receivedRedstonePower, 0, 15);
+        return Math.clamp(receivedRedstonePower, 0, 15);
     }
 
     @Override

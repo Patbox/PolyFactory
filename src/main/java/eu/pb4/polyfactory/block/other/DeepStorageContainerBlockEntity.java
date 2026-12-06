@@ -236,7 +236,7 @@ public class DeepStorageContainerBlockEntity extends LockableBlockEntity impleme
 
             for (int x = 0; x < 7; x++) {
                 for (int y = 0; y < 6; y++) {
-                    this.setSlot(x + y * 9, new Slot(DeepStorageContainerBlockEntity.this, x + y * 7 + page * PAGE, x, y));
+                    this.setSlot(x + y * 9, new Slot(DeepStorageContainerBlockEntity.this, x + y * 7 + page * PAGE, x, y, Slot.Section.CONTAINER));
                 }
             }
 

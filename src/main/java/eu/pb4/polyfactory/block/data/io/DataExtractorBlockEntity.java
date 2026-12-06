@@ -159,7 +159,7 @@ public class DataExtractorBlockEntity extends InputTransformerBlockEntity {
             }
             var itemStack = GuiTextures.EMPTY.asStack();
             itemStack.set(DataComponents.CUSTOM_NAME, Component.literal(input));
-            itemStack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, ReferenceSortedSets.emptySet()));
+            itemStack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, true, ReferenceSortedSets.emptySet()));
             this.setSlot(0, itemStack, Objects.requireNonNull(this.getGuiElement(0)).getGuiCallback());
         }
 

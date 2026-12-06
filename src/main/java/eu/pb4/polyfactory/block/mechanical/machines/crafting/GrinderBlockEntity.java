@@ -164,7 +164,8 @@ public class GrinderBlockEntity extends LockableBlockEntity implements MinimalWo
                 CriteriaTriggers.RECIPE_CRAFTED.trigger(player, self.currentRecipe.id(), self.stacks.subList(0, 1));
             }
 
-            var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSoundType().getBreakSound() : SoundEvents.STONE_BREAK;
+            var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSounds(world).breakSound().orElse(SoundEvents.STONE.breakSound().orElseThrow())
+                    : SoundEvents.STONE.breakSound().orElseThrow();
             world.playSound(null, pos, sound, SoundSource.BLOCKS, 0.6f, 0.5f);
             self.process = 0;
             stack.shrink(1);;
@@ -180,13 +181,14 @@ public class GrinderBlockEntity extends LockableBlockEntity implements MinimalWo
             var speed = Math.min(Math.max(Math.abs(rot.speed()) - self.currentRecipe.value().minimumSpeed(input), 0), d) / d / 20;
             self.speedScale = speed;
             if (speed > 0) {
-                if (world.getGameTime() % Mth.clamp(Math.round(1 / speed), 2, 5) == 0) {
+                if (world.getGameTime() % Math.clamp(Math.round(1 / speed), 2, 5) == 0) {
                     ((ServerLevel) world).sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(stack)),
                             pos.getX() + 0.5, pos.getY() + 1.15, pos.getZ() + 0.5, 0,
                             (Math.random() - 0.5) * 0.2, 0.02, (Math.random() - 0.5) * 0.2, 2);
                 }
                 if (world.getGameTime() % 20 == 0) {
-                    var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSoundType().getHitSound() : SoundEvents.STONE_HIT;
+                    var sound = stack.getItem() instanceof BlockItem blockItem ? blockItem.getBlock().defaultBlockState().getSounds(world).hitSound().orElse(SoundEvents.STONE.hitSound().orElseThrow())
+                            : SoundEvents.STONE.hitSound().orElseThrow();
                     world.playSound(null, pos, sound, SoundSource.BLOCKS, 0.5f, 0.5f);
                 }
 
@@ -217,7 +219,7 @@ public class GrinderBlockEntity extends LockableBlockEntity implements MinimalWo
     }
 
     public static double getActiveStress(double minimalSpeed, double optimalSpeed, double speedScale) {
-        return Mth.clamp(optimalSpeed * speedScale,
+        return Math.clamp(optimalSpeed * speedScale,
                 minimalSpeed,
                 optimalSpeed
         ) * 0.7;
@@ -248,7 +250,7 @@ public class GrinderBlockEntity extends LockableBlockEntity implements MinimalWo
             this.setTitle(GuiTextures.GRINDER.apply(GrinderBlockEntity.this.getName()));
             this.setSlot(9, PolydexCompat.getButton(FactoryRecipeTypes.GRINDING));
 
-            this.setSlot(4, new Slot(GrinderBlockEntity.this, 0, 0, 0));
+            this.setSlot(4, new Slot(GrinderBlockEntity.this, 0, 0, 0,  Slot.Section.CONTAINER));
             this.setSlot(13, GuiTextures.PROGRESS_VERTICAL.get(progress()));
             this.setSlot(20, new FurnaceResultSlot(player, GrinderBlockEntity.this, 1, 1, 0));
             this.setSlot(21, new FurnaceResultSlot(player, GrinderBlockEntity.this, 2, 2, 0));
@@ -260,7 +262,7 @@ public class GrinderBlockEntity extends LockableBlockEntity implements MinimalWo
 
         private float progress() {
             return GrinderBlockEntity.this.currentRecipe != null
-                    ? (float) Mth.clamp(GrinderBlockEntity.this.process / GrinderBlockEntity.this.currentRecipe.value().grindTime(new GrindingInput(GrinderBlockEntity.this.stacks.getFirst())), 0, 1)
+                    ? (float) Math.clamp(GrinderBlockEntity.this.process / GrinderBlockEntity.this.currentRecipe.value().grindTime(new GrindingInput(GrinderBlockEntity.this.stacks.getFirst())), 0, 1)
                     : 0;
         }
 

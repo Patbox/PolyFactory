@@ -65,7 +65,7 @@ public class SteamEngineBlockEntity extends LockableBlockEntity implements Minim
                 world.setBlockAndUpdate(pos, state.setValue(SteamEngineBlock.LIT, true));
             }
             self.setChanged();
-            if ((world.getGameTime() + pos.getX() * 3L + pos.getY() * 7L + pos.getZ() * 5L) % Mth.clamp(Math.round(2 / self.state), 4, 8) == 0) {
+            if ((world.getGameTime() + pos.getX() * 3L + pos.getY() * 7L + pos.getZ() * 5L) % Math.clamp(Math.round(2 / self.state), 4, 8) == 0) {
                 var facing = state.getValue(SteamEngineBlock.FACING);
                 var a = new Vec3(
                         pos.getX() + 0.5 + (facing.getAxis() == Direction.Axis.Z ? 0.5f : 0),
@@ -226,7 +226,7 @@ public class SteamEngineBlockEntity extends LockableBlockEntity implements Minim
 
         private float progress() {
             return SteamEngineBlockEntity.this.fuelInitial > 0
-                    ? Mth.clamp(SteamEngineBlockEntity.this.fuelTicks / (float) SteamEngineBlockEntity.this.fuelInitial, 0, 1)
+                    ? Math.clamp(SteamEngineBlockEntity.this.fuelTicks / (float) SteamEngineBlockEntity.this.fuelInitial, 0, 1)
                     : 0;
         }
 
