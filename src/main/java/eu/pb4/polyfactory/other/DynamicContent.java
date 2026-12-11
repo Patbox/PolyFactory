@@ -7,13 +7,13 @@ import eu.pb4.polyfactory.fluid.FactoryFluids;
 import eu.pb4.polyfactory.fluid.FluidInstance;
 import eu.pb4.polyfactory.fluid.FluidStack;
 import eu.pb4.polyfactory.item.FactoryItems;
+import eu.pb4.polyfactory.mixin.IngredientAccessor;
 import eu.pb4.polyfactory.mixin.ShapedRecipeAccessor;
 import eu.pb4.polyfactory.mixin.ShapedRecipePatternAccessor;
 import eu.pb4.polyfactory.mixin.ShapelessRecipeAccessor;
 import eu.pb4.polyfactory.recipe.drain.SimpleDrainRecipe;
 import eu.pb4.polyfactory.recipe.grinding.SimpleGrindingRecipe;
 import eu.pb4.polyfactory.recipe.mixing.BrewingMixingRecipe;
-import eu.pb4.polyfactory.recipe.sawmill.SawmillRecipe;
 import eu.pb4.polyfactory.recipe.sawmill.SimpleSawmillRecipe;
 import eu.pb4.polyfactory.recipe.spout.SimpleSpoutRecipe;
 import eu.pb4.polyfactory.util.FactoryUtil;
@@ -142,7 +142,7 @@ public class DynamicContent {
                     exported.accept(out.id(), out.value());
                 } else if (shapelessRecipe.getIngredients().size() == 1 && resultId.identifier().getPath().endsWith("_button")) {
                     var planks = shapelessRecipe.getIngredients().getFirst();
-                    if (!planks.getSingleItem().isPresent()) {
+                    if (!((IngredientAccessor) (Object) planks).getValues().isBound() || !planks.getSingleItem().isPresent()) {
                         continue;
                     }
 
@@ -182,7 +182,7 @@ public class DynamicContent {
                     exported.accept(out.id(), out.value());
                 } else if (shape.key().size() == 1 && resultId.identifier().getPath().endsWith("_trapdoor")) {
                     var planks = shape.key().values().iterator().next();
-                    if (!planks.getSingleItem().isPresent()) {
+                    if (!((IngredientAccessor) (Object) planks).getValues().isBound() || !planks.getSingleItem().isPresent()) {
                         continue;
                     }
 
@@ -204,7 +204,7 @@ public class DynamicContent {
                     exported.accept(out.id(), out.value());
                 } else if (shape.key().size() == 1 && resultId.identifier().getPath().endsWith("_pressure_plate")) {
                     var planks = shape.key().values().iterator().next();
-                    if (!planks.getSingleItem().isPresent()) {
+                    if (!((IngredientAccessor) (Object) planks).getValues().isBound() || !planks.getSingleItem().isPresent()) {
                         continue;
                     }
 
@@ -227,7 +227,7 @@ public class DynamicContent {
                 } else if (shape.key().size() == 2 && resultId.identifier().getPath().endsWith("_fence")) {
                     Ingredient planks = null;
                     for (var val : shape.key().values()) {
-                        if (val.getSingleItem().isPresent() && val.getSingleItem().orElseThrow().unwrapKey().orElseThrow().identifier().getPath().endsWith("_planks")) {
+                        if (!((IngredientAccessor) (Object) val).getValues().isBound() || val.getSingleItem().isPresent() && val.getSingleItem().orElseThrow().unwrapKey().orElseThrow().identifier().getPath().endsWith("_planks")) {
                             planks = val;
                             break;
                         }
